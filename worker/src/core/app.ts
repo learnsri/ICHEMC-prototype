@@ -62,7 +62,7 @@ const quotePlus = (v: string) => quotePath(v, QS_SAFE).replace(/%20/g, "+");
 
 export function urlFor(endpoint: string, params: Record<string, any> = {}): string {
   const { __keywords, _anchor, _external, ...args } = params || {};
-  if (endpoint === "public.media" && MEDIA.v) args.v ??= MEDIA.v; // new images get new URLs, so cached placeholders are never reused
+  if (endpoint === "public.media" && MEDIA.v) args.v ??= MEDIA.v; // new images get new URLs, so stale cached images are never reused
   if (endpoint === "static") return "/static/" + quotePath(String(args.filename));
   const cands = BY_ENDPOINT.get(endpoint);
   if (!cands) throw new Error("url_for: unknown endpoint " + endpoint);

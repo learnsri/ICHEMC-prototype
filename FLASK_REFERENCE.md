@@ -1,12 +1,12 @@
-# IChemC prototype (unofficial demo)
+# IChemC Prototype — Flask reference implementation
 
 A complete, connected **local demonstration** of an Institute of Chemistry Ceylon (IChemC) conference + journal site: public website, accounts and roles, event registration with **mock** payments, QR tickets, check-in, certificates, manuscript submission, peer review, publication, reports, backup/restore and reset.
 
-> **LOCAL DEMO · FICTIONAL DATA.** All people, papers, payments and results are invented. External services are simulated (see [Simulation boundaries](#simulation-boundaries)). This is not an official IChemC product and has not had a production security audit.
+> **LOCAL DEMO · FICTIONAL DATA.** All people, papers, payments and results are invented. External services are simulated (see [Simulation boundaries](#simulation-boundaries)). It has not had a production security audit.
 
 Stack: Python · Flask · Jinja2 · SQLite · minimal vanilla JavaScript. No Node, Docker, WordPress, OJS, Indico or cloud services.
 
-> **Assets:** every image in `Assets/` in this repository is a neutral **placeholder** (same file names). The original IChemC logos and photos are not included because their licensing is not cleared. Bundled third-party code: html5-qrcode (licence in `ichemc/static/vendor/`).
+> Bundled third-party code: html5-qrcode (licence in `ichemc/static/vendor/`).
 
 ## Quick start (portable ZIP)
 
@@ -41,7 +41,7 @@ Equivalent: `flask --app app run --host localhost --port 4179` (no debug). Use `
 
 ## Demo accounts (fictional)
 
-Password for every seeded account: **`Demo@2026!`**
+Password for every seeded account: the value of `ICHEMC_DEMO_PASSWORD` when the database is first created. If it is unset, a random password is generated and printed once on the console.
 
 | Email | Role | Notes |
 |---|---|---|
@@ -54,7 +54,7 @@ Password for every seeded account: **`Demo@2026!`**
 | admin@ichemc.example | Administrator | everything, check-in, backup, reset |
 | inactive@ichemc.example | (inactive) | cannot sign in |
 
-**DEMO persona switch** (top bar): one click acts as a seeded persona. It is POST-only, CSRF-protected, loopback-only, audited and clearly labelled; it **bypasses password and MFA** and exists only for presentations. All object-level permission checks still apply. Disable by setting `DEMO_MODE=False` in the app config.
+**Persona login** (top bar): one click acts as a seeded persona. It is POST-only, CSRF-protected, loopback-only, audited and clearly labelled; it **bypasses password and MFA** and exists only for presentations. All object-level permission checks still apply. Disable by setting `DEMO_MODE=False` in the app config.
 
 Sign-in, signup and password reset also work for real inside this app. Reset links arrive in the target account's simulated inbox (switch to that persona to read it).
 
@@ -102,7 +102,7 @@ instance/                 runtime data (git-ignored)
 
 ## Design and assets
 
-Visual tokens come from the extracted `DOCS/design.md` (maroon `#3d0000` shell, `#f1f1f1` floor, Vollkorn nav, maroon buttons). Fonts are **not downloaded**: Vollkorn/Open Sans/Roboto fall back to local Georgia/Segoe UI/Arial. Images are served from `Assets/` through `/media/…` (extension-limited, traversal-safe). All images in `Assets/` are placeholders. People photos are neutral stand-in images, not photographs of the fictional people.
+Visual tokens come from the extracted `DOCS/design.md` (maroon `#3d0000` shell, `#f1f1f1` floor, Vollkorn nav, maroon buttons). Fonts are **not downloaded**: Vollkorn/Open Sans/Roboto fall back to local Georgia/Segoe UI/Arial. Images are served from `Assets/` through `/media/…` (extension-limited, traversal-safe).
 
 ## Known limitations
 
@@ -116,7 +116,7 @@ Visual tokens come from the extracted `DOCS/design.md` (maroon `#3d0000` shell, 
 
 Runs the same Flask app (no rewrite) under Gunicorn in Docker on an always-on Linux host. The app container publishes **no port**; `cloudflared` in the same compose project is the only path in.
 
-1. On the host: `cp .env.example .env`, then set `ICHEMC_SECRET_KEY` (random 64 hex), `ICHEMC_ALLOWED_HOSTS` (the demo hostname), `ICHEMC_SECURE_COOKIES=1`, `ICHEMC_DEMO_PASSWORD` (replaces the public seed password), `TUNNEL_TOKEN`.
+1. On the host: `cp .env.example .env`, then set `ICHEMC_SECRET_KEY` (random 64 hex), `ICHEMC_ALLOWED_HOSTS` (the demo hostname), `ICHEMC_SECURE_COOKIES=1`, `ICHEMC_DEMO_PASSWORD` (seeded accounts' password), `TUNNEL_TOKEN`.
 2. Cloudflare Zero Trust: create a named tunnel, public hostname `<demo host>` -> `http://app:8000`. **Before** sharing, add an Access self-hosted application for that exact hostname with an Allow policy listing approved emails only.
 3. `docker compose up -d --build`. SQLite DB, uploads and backups live in the `ichemc-data` volume (`/data`), outside the web root. A clean synthetic demo DB is seeded only when `/data/demo.sqlite` does not exist; existing data is never overwritten.
 4. Reset demo data: `docker compose exec app flask --app wsgi seed` (wipes demo data).

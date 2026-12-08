@@ -4,7 +4,7 @@
 {% block content %}
 <div class="card stack">
 {% if user.mfa_enabled %}
- <p><span class="badge ok">MFA enabled</span> A 6-digit code is required at password sign-in. (The DEMO persona switch bypasses this for presentations.)</p>
+ <p><span class="badge ok">MFA enabled</span> A 6-digit code is required at password sign-in. (Persona login bypasses this for presentations.)</p>
  <form method="post">{{ csrf() }}<input type="hidden" name="action" value="disable">
   <label for="pw1">Current password</label><input id="pw1" type="password" name="password" required autocomplete="current-password">
   <label for="c1">Current code</label><input id="c1" name="code" inputmode="numeric" required type="text" maxlength="6">

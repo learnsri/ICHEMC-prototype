@@ -17,7 +17,7 @@ H1 = ParagraphStyle("h1", parent=SS["Title"], textColor=MAROON, fontSize=20, lea
 H2 = ParagraphStyle("h2", parent=SS["Heading2"], textColor=MAROON)
 BODY = ParagraphStyle("b", parent=SS["BodyText"], fontSize=10, leading=14)
 CELL = ParagraphStyle("c", parent=BODY, fontSize=9, leading=11)
-NOTICE = "LOCAL DEMO - FICTIONAL DATA. Not an official IChemC document."
+NOTICE = "LOCAL DEMO - FICTIONAL DATA."
 
 
 def P(text, style=BODY):

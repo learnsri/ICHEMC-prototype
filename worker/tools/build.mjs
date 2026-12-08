@@ -1,4 +1,4 @@
-// Build step: copy static files + placeholder media into public/, precompile the Flask Jinja templates with Nunjucks.
+// Build step: copy static files + Assets/ media into public/, precompile the Flask Jinja templates with Nunjucks.
 // Templates stay the source of truth (ichemc/ichemc/templates); only mechanical Jinja->Nunjucks rewrites happen here.
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -25,8 +25,7 @@ function copyDir(src, dst, filter = () => true) {
 fs.rmSync(PUB, { recursive: true, force: true });
 copyDir(path.join(APP, "ichemc", "static"), path.join(PUB, "static"));
 // /media/<rel> is served by the Worker from this private prefix (same extension rule as Flask public.media).
-// ICHEMC_MEDIA_DIR: hosted deploys point this at the authorised original images (kept outside the repo; see tools/web_media.py).
-const MEDIA = process.env.ICHEMC_MEDIA_DIR ? path.resolve(process.env.ICHEMC_MEDIA_DIR) : path.join(APP, "Assets");
+const MEDIA = path.join(APP, "Assets");
 copyDir(MEDIA, path.join(PUB, "_media"), (f) => MEDIA_EXT.has(path.extname(f).toLowerCase()));
 // Cache key for /media URLs (url_for and the CSS background): content hash of the shipped images.
 const listFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? listFiles(path.join(dir, e.name)) : [path.join(dir, e.name)]);
@@ -80,7 +79,6 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =
 for (const f of walk(TPL).filter((f) => f.endsWith(".html"))) {
   const name = path.relative(TPL, f).split(path.sep).join("/");
   let src = fs.readFileSync(f, "utf8");
-  if (process.env.ICHEMC_MEDIA_DIR) src = src.replace("IChemC prototype home (placeholder logo)", "Institute of Chemistry Ceylon (IChemC) home");
   const code = nunjucks.precompileString(rewrite(src), { name, env, wrapper: (tpls) => tpls[0].template });
   out.push(`${JSON.stringify(name)}: (function(){${code}})()`);
 }

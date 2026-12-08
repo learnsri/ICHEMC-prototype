@@ -1,5 +1,5 @@
 """Copy an Assets folder for the hosted Worker, applying Flask public._web_copy() rules (files > 250 kB downscaled to 1600 px).
-Usage: python tools/web_media.py <source Assets dir> <output dir>   (output must stay outside the git repo)"""
+Usage: python tools/web_media.py <source Assets dir> <output dir>   (e.g. to refresh Assets/ from full-size originals)"""
 import shutil
 import sys
 from pathlib import Path

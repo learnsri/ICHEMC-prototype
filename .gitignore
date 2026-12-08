@@ -28,3 +28,5 @@ worker/.dryrun/
 worker/pages/dist/
 worker/pages/.bundle/
 worker/pages/.wrangler/
+worker/src/gen/templates.js
+worker/src/gen/media.json

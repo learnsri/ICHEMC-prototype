@@ -5,7 +5,8 @@ password in the Workers-compatible Werkzeug format, and writes:
   worker/seed/seed.sql      data-only INSERTs (schema comes from migrations/)
   worker/seed/files/<name>  seeded private uploads, to be put into R2 under uploads/<name>
 Env: ICHEMC_SECRET_KEY (must equal the Worker SECRET_KEY so seeded tickets verify),
-     ICHEMC_DEMO_PASSWORD (seeded accounts' password; required unless --local-test).
+     ICHEMC_DEMO_PASSWORD (seeded accounts' password, min. 10 chars).
+Unset values are read from the untracked worker/.dev.vars (SECRET_KEY, DEMO_PASSWORD).
 """
 import os, shutil, sqlite3, sys, tempfile
 from pathlib import Path
@@ -14,8 +15,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 OUT = ROOT / "worker" / "seed"
 
-if "--local-test" in sys.argv:
-    os.environ.setdefault("ICHEMC_DEMO_PASSWORD", "Demo@2026!")  # same as tests/conftest.py, local only
+DEV_VARS = ROOT / "worker" / ".dev.vars"
+if DEV_VARS.exists():
+    dv = dict(l.split("=", 1) for l in DEV_VARS.read_text(encoding="utf-8").splitlines() if "=" in l and not l.lstrip().startswith("#"))
+    for k, src in (("ICHEMC_SECRET_KEY", "SECRET_KEY"), ("ICHEMC_DEMO_PASSWORD", "DEMO_PASSWORD")):
+        if not os.environ.get(k) and dv.get(src, "").strip():
+            os.environ[k] = dv[src].strip()
 for k in ("ICHEMC_SECRET_KEY", "ICHEMC_DEMO_PASSWORD"):
     if not os.environ.get(k):
         sys.exit(f"{k} is required")

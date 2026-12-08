@@ -78,7 +78,7 @@ async function deflate(s: string): Promise<Uint8Array> {
   return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());
 }
 
-const NOTICE = "LOCAL DEMO - FICTIONAL DATA. Not an official IChemC document.";
+const NOTICE = "LOCAL DEMO - FICTIONAL DATA.";
 
 export async function build(story: Flow[], title: string, footer = NOTICE): Promise<Uint8Array> {
   const PAD = 6, X0 = 18 * mm + PAD, W = A4[0] - 36 * mm - 2 * PAD, TOP = A4[1] - 16 * mm - PAD, BOTTOM = 18 * mm + PAD;

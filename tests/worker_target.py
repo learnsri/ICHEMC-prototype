@@ -46,7 +46,7 @@ class Server:
         self.proc = None
         shutil.rmtree(STATE, ignore_errors=True)
         subprocess.run(["node", "tools/build.mjs"], cwd=W, check=True, capture_output=True)
-        subprocess.run([sys.executable, "tools/seed_export.py", "--local-test"], cwd=W, check=True, capture_output=True,
+        subprocess.run([sys.executable, "tools/seed_export.py"], cwd=W, check=True, capture_output=True,
                        env={**os.environ, "ICHEMC_SECRET_KEY": self.secret})
         common = ["--local", "--persist-to", str(STATE)]
         _run(["d1", "migrations", "apply", "DB"] + common)

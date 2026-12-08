@@ -393,10 +393,10 @@ def test_hosted_gate_and_persona_switch_blocked(hosted):
     assert "HttpOnly" in sc and "Secure" in sc and "SameSite=Lax" in sc
     gate = {"Cookie": sc.split(";")[0]}  # Secure cookie: send explicitly over local http
     assert get("/", headers=gate).status_code == 200
-    assert "Not an official IChemC service" in get("/", headers=gate).text
+    assert "FICTIONAL DATA" in get("/", headers=gate).text
     assert get("/static/css/tokens.css", headers=gate).status_code == 200
     html = get("/", headers=gate).text
-    assert "DEMO persona" not in html  # persona switch hidden
+    assert "Persona login" not in html  # persona switch hidden
     # persona switch and reset are unreachable even with the gate cookie
     tok = get("/help", headers=gate).text.split('name="csrf-token" content="')[1].split('"')[0]
     cookies = "; ".join([gate["Cookie"]] + [c.split(";")[0] for c in [get("/help", headers=gate).headers.get("Set-Cookie", "")] if c])

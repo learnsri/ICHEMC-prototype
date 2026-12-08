@@ -242,7 +242,7 @@ def test_demo_switch_gating(app, cl):
     assert cl.post("/demo/switch", {"persona": str(uid)}).status_code == 404
     app.config["DEMO_MODE"] = True
     assert cl.post("/demo/switch", {"persona": str(uid)}).status_code == 302
-    assert b"DEMO persona" in cl.get("/dashboard").data
+    assert b"Persona login" in cl.get("/dashboard").data
     assert one(app, "SELECT COUNT(*) FROM audit_events WHERE action='demo.switch'")[0] == 1
 
 

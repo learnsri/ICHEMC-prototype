@@ -1,5 +1,6 @@
 import os
 import re
+import secrets
 import shutil
 import tempfile
 from pathlib import Path
@@ -8,7 +9,7 @@ import pytest
 
 from ichemc import create_app
 
-PW = "Demo@2026!"
+PW = os.environ.setdefault("ICHEMC_DEMO_PASSWORD", secrets.token_urlsafe(12))  # per-run password for seeded test accounts
 TARGET = os.environ.get("ICHEMC_TARGET", "flask")  # "worker" runs the same tests against the Cloudflare Worker
 
 

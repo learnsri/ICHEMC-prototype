@@ -1,6 +1,6 @@
 # Presentation guide (about 10 minutes, no internet needed)
 
-Start: `python app.py` → http://localhost:4179. Everything is fictional; point out the yellow **LOCAL DEMO** banner and **MOCK/SIMULATED** labels as you go. Password for seeded accounts: `Demo@2026!`.
+Start: `python app.py` → http://localhost:4179. Everything is fictional; point out the yellow **LOCAL DEMO** banner and **MOCK/SIMULATED** labels as you go. Password for seeded accounts: the `ICHEMC_DEMO_PASSWORD` you set (see FLASK_REFERENCE.md).
 
 | Min | Persona (top-bar menu) | Do this | What it shows |
 |---|---|---|---|
@@ -21,5 +21,5 @@ Roles help: `/help` and `/help/<role>`. Reset between runs: *Administration → 
 
 ## Known limitations to mention
 * Camera scanning needs a real camera and permission; without one the page explains and offers QR-image upload and manual entry.
-* The persona switch bypasses login on purpose; real login, signup and password reset (via the simulated inbox) also work.
-* Payments, email, DOI, SSO and repository sync are simulated; images in `Assets/` have unknown licensing.
+* Persona login bypasses the password on purpose; real login, signup and password reset (via the simulated inbox) also work.
+* Payments, email, DOI, SSO and repository sync are simulated.

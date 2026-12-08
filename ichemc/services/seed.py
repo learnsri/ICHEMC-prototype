@@ -1,5 +1,6 @@
 """Deterministic fictional sample data. Seeds only when the DB is absent; reset_demo() restores it."""
 import os
+import secrets
 import shutil
 import uuid
 from datetime import timedelta
@@ -13,7 +14,6 @@ from ..util import iso, slugify, utcnow
 from . import pdfs
 from .commerce import ticket_token, token_hash
 
-DEMO_PASSWORD = os.environ.get("ICHEMC_DEMO_PASSWORD") or "Demo@2026!"  # override on hosted demos
 ASSET_LIST = [  # (relative path, kind, alt)
     ("logos/Web-ichem-logo-wht.png", "logo", "IChemC logo (white)"), ("logos/ichemc-logo-M-n-01.png", "logo", "IChemC logo"),
     ("logos/ichemc-logo-set.png", "logo", "IChemC logo set"), ("logos/cropped-site-icon.png", "logo", "IChemC site icon"),
@@ -110,7 +110,11 @@ def _populate(conn, app, upl):
         _logo_png(Path(__file__).resolve().parent.parent / "static" / "img" / "sponsors" / f"sponsor{i + 1}.png", nm, col)
         A[f"S{i + 1}"] = ins("assets", relative_path=rel, kind="logo", alt_text=f"{nm} (fictional sponsor logo)", licensing_status="own")
     # users
-    ph = generate_password_hash(DEMO_PASSWORD)
+    pw = os.environ.get("ICHEMC_DEMO_PASSWORD")
+    if not pw:  # no preset password: generate one and show it once on the console
+        pw = secrets.token_urlsafe(12)
+        print(f"ICHEMC_DEMO_PASSWORD not set; seeded accounts use the generated password: {pw}")
+    ph = generate_password_hash(pw)
     personas = [("participant", "Nimali Participant", "Participant", ["participant"], 1), ("author", "Dr. Kasun Author", "Author (IChemC member)", ["participant", "author"], 1),
                 ("coauthor", "Dilani Coauthor", "Second author / coauthor", ["participant", "author"], 1), ("reviewer1", "Prof. Ruwan Reviewer", "Reviewer 1", ["participant", "reviewer"], 1),
                 ("reviewer2", "Dr. Sithara Reviewer", "Reviewer 2", ["participant", "reviewer"], 1), ("editor", "Editor Demo", "Editor", ["participant", "editor"], 1),

@@ -2,3 +2,5 @@
 # Must equal the ICHEMC_SECRET_KEY used by tools/seed_export.py, or seeded QR tickets will not verify.
 # Generate: python -c "import secrets;print(secrets.token_hex(32))"
 SECRET_KEY=replace-with-64-hex-chars
+# Password for the seeded accounts (min. 10 chars); read by tools/seed_export.py, unused by the Worker.
+DEMO_PASSWORD=choose-your-own-password
