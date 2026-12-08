@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% set title = "People" %}{% set crumbs = [("Conferences", url_for('public.conferences')), (e.title, url_for('public.conference', slug=e.slug))] %}
+{% block content %}
+<p class="notice info">All profiles are fictional; images are neutral stand-ins from the project assets, not photographs of these people.</p>
+{% for g, ps in groups.items() %}<h2>{{ g }}</h2><div class="grid">{% for p in ps %}<article class="card person"><img src="{{ asset_url(p.image_asset_id) }}" alt=""><div><strong>{{ p.name }}</strong><br><span class="hint">{{ p.affiliation }}</span><p>{{ p.bio }}</p></div></article>{% endfor %}</div>
+{% else %}<p class="empty">No people listed yet.</p>{% endfor %}
+{% endblock %}

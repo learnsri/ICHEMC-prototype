@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf, empty %}
+{% set title = "Backup &amp; restore"|safe %}{% set crumbs = [("Administration", url_for('admin.index'))] %}
+{% block content %}
+<section class="card"><h2>Create backup</h2><p>Database (online backup) plus private uploads, with checksums. The secret key is never included; MFA secrets and reset tokens are redacted. Demo password hashes are included, so keep backups private.</p>
+<form method="post" action="{{ url_for('admin.backup_create') }}">{{ csrf() }}<button class="btn" type="submit">Create backup now</button></form></section>
+<section class="card" style="margin-top:20px"><h2>Backups</h2>
+{% if files %}<ul>{% for f in files %}<li><a href="{{ url_for('admin.backup_download', name=f) }}">{{ f }}</a></li>{% endfor %}</ul>{% else %}{{ empty('No backups yet.') }}{% endif %}</section>
+<section class="card" style="margin-top:20px"><h2>Restore</h2>
+<p class="notice">Restore replaces the database and uploads after validating the archive. A pre-restore snapshot is taken automatically and the swap is rolled back if verification fails. After restore, admin MFA must be set up again and reset links are revoked.</p>
+<form class="stack" method="post" action="{{ url_for('admin.backup_restore') }}" enctype="multipart/form-data" data-confirm="Restore will replace current data. Continue?">{{ csrf() }}
+ <label for="existing">Restore an existing backup</label><select id="existing" name="existing"><option value="">— none —</option>{% for f in files %}<option>{{ f }}</option>{% endfor %}</select>
+ <label for="archive">…or upload a backup ZIP</label><input id="archive" type="file" name="archive" accept=".zip">
+ <label for="confirm" class="req">Type RESTORE to confirm</label><input id="confirm" type="text" name="confirm" autocomplete="off">
+ <div class="actions"><button class="btn danger" type="submit">Validate &amp; restore</button></div></form></section>
+<section class="card" style="margin-top:20px"><h2>Recent backup runs</h2>{% for r in runs %}<p>{{ r.filename }} — {{ r.state }} — {{ r.created_at|dt }}<br><span class="hint">sha256 {{ r.checksum[:16] }}…</span></p>{% else %}{{ empty('No runs recorded.') }}{% endfor %}</section>
+{% endblock %}

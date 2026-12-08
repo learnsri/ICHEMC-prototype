@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_m.html" import empty %}
+{% set title = "Audit log" %}{% set crumbs = [("Administration", url_for('admin.index'))] %}
+{% block content %}
+<form class="card" method="get" role="search"><label for="action">Filter by action prefix (e.g. payment, auth, checkin)</label><input id="action" name="action" value="{{ pre }}" type="text" style="width:auto"> <button class="btn small" type="submit">Filter</button>{% if pre %} <a href="{{ url_for('admin.audit_log') }}">Clear</a>{% endif %}</form>
+<p role="status"><strong>{{ total }}</strong> event{{ 's' if total != 1 }} · append-only; no passwords, tokens or manuscript text are recorded.</p>
+{% if rows %}<div class="tablewrap"><table class="data"><caption class="sr">Audit events</caption><thead><tr><th scope="col">When</th><th scope="col">Actor</th><th scope="col">Action</th><th scope="col">Target</th><th scope="col">Result</th><th scope="col">Summary</th></tr></thead><tbody>
+{% for a in rows %}<tr><td>{{ a.created_at|dt(false) }}</td><td>{{ a.display_name or '—' }}</td><td>{{ a.action }}</td><td>{{ a.entity_type }} {{ a.entity_id or '' }}</td><td>{{ a.result }}</td><td>{{ a.summary }}</td></tr>{% endfor %}</tbody></table></div>
+<nav class="pager" aria-label="Pages">{% if page > 1 %}<a href="{{ url_for('admin.audit_log', page=page - 1, action=pre) }}">‹ Newer</a>{% endif %}<span>Page {{ page }} of {{ pages }}</span>{% if page < pages %}<a href="{{ url_for('admin.audit_log', page=page + 1, action=pre) }}">Older ›</a>{% endif %}</nav>
+{% else %}{{ empty('No audit events match.') }}{% endif %}
+{% endblock %}

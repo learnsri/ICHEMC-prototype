@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf %}
+{% set title = "Check-in" %}{% set crumbs = [("Administration", url_for('admin.index'))] %}
+{% block content %}
+<div class="card" id="checkin" data-url="{{ url_for('events.checkin_validate') }}">
+ <p class="notice info">Camera scan, QR image upload and manual entry all use the same server validation.</p>
+ <label for="event_id"><strong>Event being checked in</strong></label>
+ <select id="event_id" name="event_id" form="manual-form">{% for e in events %}<option value="{{ e.id }}" {{ 'selected' if sel and sel|string == e.id|string }}>{{ e.title }}</option>{% endfor %}</select>
+ <h2>Camera</h2><div id="reader"></div>
+ <div class="actions"><button class="btn small" type="button" id="cam-start">Start camera</button><button class="btn small alt" type="button" id="cam-stop" hidden>Stop camera</button></div>
+ <h2>QR image</h2><label for="qr-file">Upload a photo or screenshot of a ticket QR</label><input id="qr-file" type="file" accept="image/png,image/jpeg">
+ <h2>Manual code</h2>
+ <form id="manual-form" method="post" action="{{ url_for('events.checkin_validate') }}" class="stack">{{ csrf() }}
+  <label for="token">Ticket code (starts with ICT-)</label><input id="token" type="text" name="token" autocomplete="off" required maxlength="100">
+  <div class="actions"><button class="btn" type="submit">Check in</button></div></form>
+ <div id="scan-result" class="{{ 'result ' ~ result.status if result }}" role="status" aria-live="polite">{% if result %}<div>{{ result.message }}</div>{% if result.attendee %}<div>{{ result.attendee }} — {{ result.event }}{% if result.at_display %} — first check-in {{ result.at_display }}{% endif %}</div>{% endif %}{% endif %}</div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='vendor/html5-qrcode.min.js') }}"></script><script src="{{ url_for('static', filename='js/checkin.js') }}"></script>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_m.html" import empty %}
+{% set title = "Attendance" %}{% set crumbs = [("Administration", url_for('admin.index'))] %}
+{% block content %}
+<p><strong>{{ rows|length }}</strong> check-in{{ 's' if rows|length != 1 }} · <a href="{{ url_for('admin.report_csv', kind='attendance') }}">Download CSV</a></p>
+{% if rows %}<div class="tablewrap"><table class="data"><caption class="sr">Attendance</caption><thead><tr><th scope="col">Attendee</th><th scope="col">Event</th><th scope="col">First check-in</th><th scope="col">Staff</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.display_name }}</td><td>{{ r.etitle }}</td><td>{{ r.checked_in_at|dt }}</td><td>{{ r.staff }}</td></tr>{% endfor %}</tbody></table></div>{% else %}{{ empty('No one has been checked in yet.') }}{% endif %}
+{% endblock %}

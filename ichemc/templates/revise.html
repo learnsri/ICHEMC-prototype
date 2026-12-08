@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_m.html" import field, csrf, errsummary %}
+{% set title = "Upload revision" %}{% set crumbs = [("My submissions", url_for('publishing.submissions')), (s.title, url_for('publishing.submission', sid=s.id))] %}
+{% block content %}
+<form class="card stack" method="post" enctype="multipart/form-data" novalidate>{{ csrf() }}{{ errsummary(errors) }}
+ <p class="notice info">This creates a new immutable version. Earlier versions, decisions and reviews stay in the history.</p>
+ {{ field('title','Title',f,errors,req=true) }}{{ field('abstract','Abstract',f,errors,'textarea',true) }}{{ field('keywords','Keywords',f,errors,req=true) }}
+ <label for="manuscript" class="{{ 'req' if s.kind == 'full_paper' }}">Revised manuscript PDF</label><input id="manuscript" type="file" name="manuscript" accept="application/pdf,.pdf">
+ {% if errors.get('manuscript') %}<p class="err">Error: {{ errors['manuscript'] }}</p>{% endif %}
+ <label for="supporting">Supporting files (up to 3)</label><input id="supporting" type="file" name="supporting" multiple accept=".pdf,.png,.jpg,.jpeg">
+ {{ field('author_note','Response to reviewers',f,errors,'textarea') }}
+ <div class="actions"><button class="btn" type="submit">Submit revision</button></div></form>
+{% endblock %}

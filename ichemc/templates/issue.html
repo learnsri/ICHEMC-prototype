@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% set title = i.jtitle ~ " — Vol " ~ i.volume ~ " No " ~ i.number %}{% set crumbs = [("Journals", url_for('public.journals')), (i.jtitle, url_for('public.journal', slug=i.jslug))] %}
+{% block content %}
+<p class="hint">Published {{ i.publication_date or i.publication_year }}</p>
+{% for a in arts %}<article class="card" style="margin-bottom:12px"><h2><a href="{{ url_for('public.article', slug=a.slug) }}">{{ a.title }}</a></h2><p>{{ authors(a.submission_id) }}</p><a class="btn small alt" href="{{ url_for('public.article_pdf', slug=a.slug) }}">PDF</a></article>{% else %}<p class="empty">This issue has no articles.</p>{% endfor %}
+{% endblock %}

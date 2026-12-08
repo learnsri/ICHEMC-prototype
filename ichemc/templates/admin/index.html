@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% set title = "Administration" %}
+{% block content %}
+<h2 class="section-label">Content &amp; records</h2>
+<div class="grid">{% for n, label, c in groups %}<a class="card stat" href="{{ url_for('admin.res_list', name=n) }}"><b>{{ c }}</b>{{ label }}</a>{% endfor %}
+{% if is_admin %}<a class="card stat" href="{{ url_for('admin.users') }}"><b>→</b>Users &amp; roles</a>{% endif %}</div>
+<h2 class="section-label">Workflows</h2>
+<ul>
+ <li><a href="{{ url_for('publishing.editor_queue') }}">Editor queue</a> · <a href="{{ url_for('publishing.editor_issues') }}">Issues &amp; publication</a> · <a href="{{ url_for('admin.reports') }}">Reports (CSV)</a></li>
+ {% if is_admin %}<li><a href="{{ url_for('events.checkin_page') }}">Check-in</a> · <a href="{{ url_for('events.attendance') }}">Attendance</a> · <a href="{{ url_for('events.payments_ledger') }}">Payments ledger</a> · <a href="{{ url_for('events.refunds') }}">Refunds</a></li>
+ <li><a href="{{ url_for('admin.enquiries') }}">Enquiries inbox</a> · <a href="{{ url_for('admin.integrations') }}">Integrations (simulated)</a> · <a href="{{ url_for('admin.audit_log') }}">Audit log</a></li>
+ <li><a href="{{ url_for('admin.operations') }}">Operations &amp; health</a> · <a href="{{ url_for('admin.backups') }}">Backup &amp; restore</a> · <a href="{{ url_for('admin.demo_reset') }}">Reset demo data</a> · <a href="{{ url_for('auth.security') }}">Security / MFA</a></li>{% endif %}
+</ul>
+{% endblock %}

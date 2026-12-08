@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf %}
+{% set title = "Reset demo data" %}{% set crumbs = [("Administration", url_for('admin.index'))] %}
+{% block content %}
+<form class="card stack" method="post" data-confirm="This replaces ALL demo data with the seed. Continue?">{{ csrf() }}
+ <p class="notice"><strong>Destructive.</strong> Deletes the database and private uploads and restores the original fictional seed. A safety backup is saved first. The secret key, backups, original Assets and design files are not touched. You will be signed out.</p>
+ <label for="confirm" class="req">Type RESET to confirm</label><input id="confirm" type="text" name="confirm" autocomplete="off" required>
+ <div class="actions"><button class="btn danger" type="submit">Reset to seed</button><a href="{{ url_for('admin.index') }}">Cancel</a></div></form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_m.html" import empty %}
+{% set title = "Reports" %}{% set crumbs = [("Administration", url_for('admin.index'))] %}
+{% block content %}
+<form class="card stack" method="get"><div class="grid">
+ <div><label for="kind">Report</label><select id="kind" name="kind">{% for k, l in kinds %}<option value="{{ k }}" {{ 'selected' if k == kind }}>{{ l }}</option>{% endfor %}</select></div>
+ <div><label for="event_id">Event</label><select id="event_id" name="event_id"><option value="">All events</option>{% for e in events %}<option value="{{ e.id }}" {{ 'selected' if ev == e.id|string }}>{{ e.title }}</option>{% endfor %}</select></div>
+ <div><label for="state">State (optional)</label><input id="state" type="text" name="state" value="{{ st }}" placeholder="e.g. confirmed"></div></div>
+ <div class="actions"><button class="btn small" type="submit">Apply filters</button><a class="btn small alt" href="{{ url_for('admin.report_csv', kind=kind, event_id=ev, state=st) }}">Download CSV</a></div></form>
+<p role="status"><strong>{{ count }}</strong> row{{ 's' if count != 1 }}{% if note %} · {{ note }}{% endif %}{% if count > rows|length %} · showing first {{ rows|length }}; the CSV has all rows{% endif %}</p>
+{% if rows %}<div class="tablewrap"><table class="data"><caption class="sr">{{ kind }} report</caption><thead><tr>{% for h in head %}<th scope="col">{{ h|replace('_',' ') }}</th>{% endfor %}</tr></thead><tbody>{% for r in rows %}<tr>{% for c in r %}<td>{{ c if c is not none else '' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% else %}{{ empty('No rows for these filters.') }}{% endif %}
+{% endblock %}

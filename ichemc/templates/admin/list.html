@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf, empty %}
+{% set title = res.label %}{% set crumbs = [("Administration", url_for('admin.index'))] %}
+{% block content %}
+<div class="actions">{% if res.can_new != false %}<a class="btn" href="{{ url_for('admin.res_form', name=name) }}">New record</a>{% endif %}
+{% if res.search %}<form method="get" role="search" class="inline"><label class="sr" for="q">Search</label><input id="q" type="search" name="q" value="{{ term }}" style="width:auto" placeholder="Search {{ res.search }}"> <button class="btn small alt" type="submit">Search</button>{% if term %} <a href="{{ url_for('admin.res_list', name=name) }}">Clear</a>{% endif %}</form>{% endif %}</div>
+<p role="status"><strong>{{ total }}</strong> record{{ 's' if total != 1 }}</p>
+{% if rows %}<div class="tablewrap"><table class="data"><caption class="sr">{{ res.label }}</caption><thead><tr><th scope="col">ID</th>{% for c in res.cols %}<th scope="col">{{ fmap[c].label if c in fmap else c|replace('_',' ')|capitalize }}</th>{% endfor %}<th scope="col">Actions</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.rid }}</td>{% for c in res.cols %}<td>{% if c in labels %}{{ labels[c].get(r[c], r[c] or '—') }}{% elif c in fmap %}{{ display(fmap[c], r[c]) }}{% elif c == 'state' %}{{ r[c] }}{% else %}{{ r[c] if r[c] is not none else '—' }}{% endif %}</td>{% endfor %}
+<td><a href="{{ url_for('admin.res_form', name=name, rid=r.rid) }}">Edit</a>
+ <form class="inline" method="post" action="{{ url_for('admin.res_archive', name=name, rid=r.rid) }}" data-confirm="{{ 'Archive' if res.archive else 'Remove' }} this record?">{{ csrf() }}<button class="linkbtn" type="submit">{{ 'Archive' if res.archive else 'Remove' }}</button></form></td></tr>{% endfor %}</tbody></table></div>
+<nav class="pager" aria-label="Pages">{% if page > 1 %}<a href="{{ url_for('admin.res_list', name=name, page=page - 1, q=term) }}">‹ Previous</a>{% endif %}<span>Page {{ page }} of {{ pages }}</span>{% if page < pages %}<a href="{{ url_for('admin.res_list', name=name, page=page + 1, q=term) }}">Next ›</a>{% endif %}</nav>
+{% else %}{{ empty('No records found.') }}{% endif %}
+{% endblock %}

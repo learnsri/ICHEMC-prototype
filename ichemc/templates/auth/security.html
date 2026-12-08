@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf %}
+{% set title = "Security (admin MFA)" %}
+{% block content %}
+<div class="card stack">
+{% if user.mfa_enabled %}
+ <p><span class="badge ok">MFA enabled</span> A 6-digit code is required at password sign-in. (The DEMO persona switch bypasses this for presentations.)</p>
+ <form method="post">{{ csrf() }}<input type="hidden" name="action" value="disable">
+  <label for="pw1">Current password</label><input id="pw1" type="password" name="password" required autocomplete="current-password">
+  <label for="c1">Current code</label><input id="c1" name="code" inputmode="numeric" required type="text" maxlength="6">
+  <div class="actions"><button class="btn danger" type="submit">Disable MFA</button></div></form>
+{% elif pending %}
+ <p><span class="badge warn">Enrolment in progress</span> Scan this QR code in an authenticator app (TOTP), or type the secret, then enter a code. The secret is shown only during enrolment.</p>
+ <img class="qr" src="{{ url_for('auth.mfa_qr') }}" alt="Authenticator QR code"><p>Manual key: <code>{{ secret }}</code></p>
+ <form method="post">{{ csrf() }}<input type="hidden" name="action" value="confirm"><label for="c2">Code from the app</label><input id="c2" name="code" inputmode="numeric" required type="text" maxlength="6">
+  <div class="actions"><button class="btn" type="submit">Activate MFA</button></div></form>
+ <form method="post">{{ csrf() }}<input type="hidden" name="action" value="cancel"><button class="linkbtn" type="submit">Cancel enrolment</button></form>
+{% else %}
+ <p><span class="badge">MFA off</span> Optional for administrators. Enrolment needs your current password.</p>
+ <form method="post">{{ csrf() }}<input type="hidden" name="action" value="begin"><label for="pw0">Current password</label><input id="pw0" type="password" name="password" required autocomplete="current-password">
+  <div class="actions"><button class="btn" type="submit">Begin enrolment</button></div></form>
+{% endif %}
+ <p class="hint">Demo only: the secret is stored in the local database. This is not production secret management.</p></div>
+{% endblock %}

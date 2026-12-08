@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% set title = "Conferences" %}
+{% block content %}
+<div class="grid">{% for e in upcoming %}
+<article class="card event-card"><img class="thumb" src="{{ asset_url(e.banner_asset_id) }}" alt="" loading="lazy"><h2><a href="{{ url_for('public.conference', slug=e.slug) }}">{{ e.title }}</a></h2>
+<p>{{ e.theme }}</p><p>{{ e.start_at|dt }}<br>{{ e.venue }}</p>
+<div class="actions"><a class="btn small" href="{{ url_for('public.conference', slug=e.slug) }}">Details</a><a class="btn small alt" href="{{ url_for('public.programme', slug=e.slug) }}">Programme</a></div></article>
+{% else %}<p class="empty">No upcoming conferences are published yet.</p>{% endfor %}</div>
+<p><a href="{{ url_for('public.conference_archive') }}">Browse the archive of {{ past_n }} past edition{{ 's' if past_n != 1 }}</a>.</p>
+{% endblock %}

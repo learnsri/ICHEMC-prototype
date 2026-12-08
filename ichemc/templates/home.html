@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_m.html" import mock %}
+{% set title = "Home" %}
+{% block content %}
+{% if events %}{% set e = events[0] %}
+<section class="hero" style="--hero: url('{{ asset_url(e.banner_asset_id) }}')" aria-labelledby="hero-h">
+  <h2 id="hero-h">{{ e.title }}</h2>
+  <p>{{ e.theme }} — {{ e.start_at|date }} at {{ e.venue }}. Registration, abstract submission and the programme are fully working in this local demo.</p>
+  <a class="btn" href="{{ url_for('public.conference', slug=e.slug) }}">Event details</a>
+  <a class="btn alt" href="{{ url_for('events.register', eid=e.id) }}">Register</a>
+</section>{% endif %}
+<div class="icon-boxes">
+  <div class="card icon-box"><h3><a href="{{ url_for('public.conferences') }}">Conferences</a></h3><p>Fees, programme, speakers and deadlines.</p></div>
+  <div class="card icon-box"><h3><a href="{{ url_for('public.journals') }}">Journals</a></h3><p>Issues, articles and editorial policies.</p></div>
+  <div class="card icon-box"><h3><a href="{{ url_for('public.search') }}">Search articles</a></h3><p>Find published work by title, author, keyword or year.</p></div>
+  <div class="card icon-box"><h3><a href="{{ url_for('public.connections') }}">External connections</a></h3><p>Official links and simulated services {{ mock() }}</p></div>
+</div>
+<h2 class="section-label">Upcoming conferences</h2>
+<div class="grid">{% for e in events %}
+  <article class="card event-card"><img class="thumb" src="{{ asset_url(e.banner_asset_id) }}" alt="" loading="lazy">
+    <h3><a href="{{ url_for('public.conference', slug=e.slug) }}">{{ e.title }}</a></h3>
+    <p>{{ e.start_at|dt }}<br>{{ e.venue }}</p></article>
+{% else %}<p class="empty">No upcoming conferences are published.</p>{% endfor %}</div>
+<h2 class="section-label">Latest news &amp; announcements</h2>
+<div class="grid">{% for n in news %}
+  <article class="card"><img class="thumb" src="{{ asset_url(n.image_asset_id) }}" alt="" loading="lazy"><p class="news-title"><a href="{{ url_for('public.news_item', nid=n.id) }}" style="text-decoration:none;color:inherit">{{ n.title }}</a></p>
+  <p class="hint">{{ n.published_at|date }}</p></article>{% endfor %}</div>
+<h2 class="section-label">Recently published</h2>
+<div class="grid two">{% for a in articles %}
+  <article class="card"><h3><a href="{{ url_for('public.article', slug=a.slug) }}">{{ a.title }}</a></h3><p>{{ a.abstract[:160] }}…</p><p class="hint">Published {{ a.publication_date }}</p></article>
+{% else %}<p class="empty">Nothing published yet.</p>{% endfor %}</div>
+<h2 class="section-label">Sponsors (fictional)</h2>
+<div class="sponsor-row">{% for s in sponsors %}<img src="{{ asset_url(s.logo_asset_id) }}" alt="{{ s.name }} logo">{% endfor %}</div>
+{% endblock %}

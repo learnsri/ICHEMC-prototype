@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_m.html" import field, csrf, errsummary %}
+{% set title = ("Edit user" if u else "New user") %}{% set crumbs = [("Administration", url_for('admin.index')), ("Users", url_for('admin.users'))] %}
+{% block content %}
+<form class="card stack" method="post" novalidate>{{ csrf() }}{{ errsummary(errors) }}
+ {{ field('display_name','Full name',f,errors,req=true) }}
+ {% if u %}<p>Email: <strong>{{ u.email }}</strong></p>{% else %}{{ field('email','Email',f,errors,'email',true) }}{{ field('password','Initial password',f,errors,'password',true,autocomplete='new-password') }}{% endif %}
+ {{ field('affiliation','Affiliation',f,errors) }}
+ <fieldset><legend><strong>Roles</strong></legend>{% for r in all_roles %}<p><label><input type="checkbox" name="role_{{ r }}" {{ 'checked' if r in roles }} {{ 'disabled checked' if r == 'participant' }}> {{ r|capitalize }}</label></p>{% endfor %}
+ <p class="hint">Everyone is a participant. At least one active administrator must always remain; you cannot remove your own admin access.</p></fieldset>
+ <p><label><input type="checkbox" name="active" {{ 'checked' if active }}> Account active</label></p>
+ <div class="actions"><button class="btn" type="submit">Save user</button><a href="{{ url_for('admin.users') }}">Cancel</a></div></form>
+{% endblock %}

@@ -1,0 +1,6 @@
+-r requirements.txt
+# Test and browser-verification tooling only
+pytest==9.1.1
+opencv-python-headless==5.0.0.93
+playwright==1.63.0
+requests==2.34.2

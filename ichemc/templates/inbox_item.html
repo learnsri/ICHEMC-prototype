@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_m.html" import mock, csrf %}
+{% set title = n.subject %}{% set crumbs = [("Inbox", url_for('auth.inbox'))] %}
+{% block content %}
+<article class="card"><p>{{ mock('SIMULATED EMAIL') }} <span class="hint">{{ n.created_at|dt }}</span></p>
+<div class="prose">{{ n.body|paragraphs }}</div>
+{% if not n.read_at %}<form method="post" action="{{ url_for('auth.mark_read', nid=n.id) }}">{{ csrf() }}<button class="btn small" type="submit">Mark as read</button></form>{% else %}<p class="hint">Read {{ n.read_at|dt }}</p>{% endif %}</article>
+{% endblock %}

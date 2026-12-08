@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf, errsummary, mock %}
+{% set title = "Register" %}{% set crumbs = [("Conferences", url_for('public.conferences')), (e.title, url_for('public.conference', slug=e.slug))] %}
+{% block content %}
+{% if existing %}<div class="card"><p>You already registered for this event.</p><a class="btn" href="{{ url_for('events.registration', rid=existing.id) }}">Open my registration</a></div>
+{% else %}
+<form class="card stack" method="post" novalidate>{{ csrf() }}{{ errsummary(errors) }}
+ {% if errors.get('event') %}<p class="err">{{ errors['event'] }}</p>{% endif %}
+ <fieldset><legend><strong>Fee category</strong> — prices are set by the server</legend>
+ {% for fee in fees %}<p><label><input type="radio" name="fee_id" value="{{ fee.id }}" {{ 'checked' if f.get('fee_id') == fee.id|string }} required> {{ fee.label }} — <strong>{{ fee.amount_minor|money(fee.currency) }}</strong>
+  {% if fee.requires_membership %}<span class="hint">(valid membership required)</span>{% elif fee.requires_student_confirmation %}<span class="hint">(student declaration required)</span>{% endif %}</label></p>{% endfor %}
+ {% if errors.get('fee') %}<p class="err">Error: {{ errors['fee'] }}</p>{% endif %}</fieldset>
+ <label for="member_number">IChemC membership number (member rate only)</label>
+ <input id="member_number" type="text" name="member_number" value="{{ f.get('member_number','') }}" placeholder="e.g. MEM-1001" aria-describedby="mn-m">
+ <div id="mn-m"><p class="hint">Checked against the fictional membership register for your account email. Expired or unknown numbers cannot get the member rate.</p>{% if errors.get('member_number') %}<p class="err">Error: {{ errors['member_number'] }}</p>{% endif %}</div>
+ <p><label><input type="checkbox" name="student" {{ 'checked' if f.get('student') }}> I confirm that I am a registered student (student rate only)</label></p>
+ {% if errors.get('student') %}<p class="err">Error: {{ errors['student'] }}</p>{% endif %}
+ <p class="notice">Payment is a {{ mock('MOCK') }} checkout on the next page: no card details are ever requested.</p>
+ <div class="actions"><button class="btn" type="submit">Save registration</button><a href="{{ url_for('public.conference', slug=e.slug) }}">Cancel</a></div></form>
+{% endif %}
+{% endblock %}

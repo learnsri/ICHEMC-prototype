@@ -1,0 +1,13 @@
+// IChemC prototype on Cloudflare Pages (advanced mode, _worker.js). Build: `npm run deploy:pages` from worker/.
+// Secrets via `wrangler pages secret put --project-name ichemc-prototype`, never here.
+// SANDBOX: Pages cannot host Durable Object classes, so DemoSandbox stays in the `ichemc-prototype` Worker script.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "ichemc-prototype",
+  "pages_build_output_dir": "dist",
+  "compatibility_date": "2026-11-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "ichemc-prototype", "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID" }],
+  "durable_objects": { "bindings": [{ "name": "SANDBOX", "class_name": "DemoSandbox", "script_name": "ichemc-prototype" }] },
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "ichemc-demo-files" }],
+  "vars": { "ALLOWED_HOSTS": "YOUR-PAGES-PROJECT.pages.dev" }
+}

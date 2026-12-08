@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_m.html" import field, csrf, errsummary %}
+{% set title = "My profile" %}
+{% block content %}
+<form class="card stack" method="post" novalidate>{{ csrf() }}{{ errsummary(errors) }}
+ <p>Email: <strong>{{ user.email }}</strong> · Roles are managed by administrators.</p>
+ {{ field('display_name','Full name',f,errors,req=true) }}{{ field('affiliation','Affiliation',f,errors) }}
+ <h2>Change password (optional)</h2>
+ {{ field('current_password','Current password',f,errors,'password',autocomplete='current-password') }}{{ field('new_password','New password',f,errors,'password',autocomplete='new-password') }}
+ <div class="actions"><button class="btn" type="submit">Save profile</button></div></form>
+{% endblock %}

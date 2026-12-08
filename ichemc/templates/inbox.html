@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_m.html" import mock, empty %}
+{% set title = "Inbox" %}
+{% block content %}
+<p class="notice info">{{ mock('SIMULATED EMAIL') }} Messages are stored locally; nothing is emailed.</p>
+{% if items %}<div class="tablewrap"><table class="data"><caption class="sr">Messages</caption><thead><tr><th scope="col">Subject</th><th scope="col">Type</th><th scope="col">Received</th><th scope="col">Status</th></tr></thead><tbody>
+{% for n in items %}<tr class="{{ 'unread' if not n.read_at }}"><td><a href="{{ url_for('auth.inbox_item', nid=n.id) }}">{{ n.subject }}</a></td><td>{{ n.kind|replace('_',' ') }}</td><td>{{ n.created_at|dt }}</td><td>{{ 'Read' if n.read_at else 'Unread' }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}{{ empty('Your inbox is empty.') }}{% endif %}
+{% endblock %}

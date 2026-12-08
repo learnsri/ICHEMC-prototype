@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_m.html" import field, csrf, errsummary %}
+{% set title = "Create account" %}
+{% block content %}
+<form class="card stack login-card" method="post" novalidate>{{ csrf() }}{{ errsummary(errors) }}
+ {{ field('display_name','Full name',f,errors,req=true,autocomplete='name') }}
+ {{ field('email','Email',f,errors,'email',true,'Use a fictional address such as you@example.org.',autocomplete='email') }}
+ {{ field('affiliation','Affiliation',f,errors) }}
+ {{ field('password','Password',f,errors,'password',true,'10+ characters mixing letters and digits or symbols.',autocomplete='new-password') }}
+ {{ field('password2','Repeat password',f,errors,'password',true,autocomplete='new-password') }}
+ <p class="hint">New accounts get participant and author access only. Roles are assigned by administrators.</p>
+ <div class="actions"><button class="btn" type="submit">Create account</button><a href="{{ url_for('auth.login') }}">Already registered?</a></div></form>
+{% endblock %}

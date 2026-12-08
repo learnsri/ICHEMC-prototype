@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf %}
+{% set title = "Reset password" %}
+{% block content %}
+<div class="card login-card">
+{% if sent %}<div class="flash success" role="status">If an account exists for that address, a reset link has been placed in its simulated inbox. In this demo, switch to that account's persona (top bar) and open Inbox to use the link.</div>
+{% else %}<form class="stack" method="post">{{ csrf() }}<label for="email" class="req">Account email</label><input id="email" type="email" name="email" required autocomplete="email">
+ <div class="actions"><button class="btn" type="submit">Send reset link</button></div></form>{% endif %}
+<p class="notice info">Simulated email: nothing is sent. The link is single-use and expires after 30 minutes.</p></div>
+{% endblock %}

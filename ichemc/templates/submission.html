@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_m.html" import badge, csrf, mock %}
+{% set title = s.title %}{% set crumbs = [("My submissions", url_for('publishing.submissions'))] %}
+{% block content %}
+<div class="two-col"><div>
+<section class="card"><p>{{ badge(s.state) }} · {{ s.kind|replace('_',' ') }} for <strong>{{ t.title }}</strong>{% if deadline %} · deadline {{ deadline|dt }}{% endif %}</p>
+ <h2>Abstract</h2><p>{{ s.abstract }}</p><p><strong>Keywords:</strong> {{ s.keywords }}</p>
+ <h3>Authors</h3><ol>{% for a in authors %}<li>{{ a.name }} &lt;{{ a.email }}&gt; — {{ a.affiliation }}{% if a.is_corresponding %} (corresponding){% endif %}</li>{% endfor %}</ol>
+ <div class="actions">
+ {% if s.state == 'draft' %}<a class="btn alt" href="{{ url_for('publishing.submission_edit', sid=s.id) }}">Edit draft</a>
+  <form method="post" action="{{ url_for('publishing.submission_submit', sid=s.id) }}" data-confirm="Submit now? The manuscript will be frozen for review.">{{ csrf() }}<button class="btn" type="submit">Submit for review</button></form>
+ {% elif s.state == 'revision_requested' %}<a class="btn" href="{{ url_for('publishing.submission_revise', sid=s.id) }}">Upload revision</a>
+ {% elif s.state in ('submitted','under_review','revised') %}<span class="hint">Frozen while the editor and reviewers work. You will be notified of the decision.</span>
+ {% elif s.state == 'published' and article %}{% if article.public %}<a class="btn" href="{{ url_for('public.article', slug=article.slug) }}">View published article</a>{% else %}<span class="hint">Prepared for a draft issue; it becomes public when the issue is published.</span>{% endif %}{% endif %}</div></section>
+
+<section class="card" style="margin-top:20px"><h2>Versions &amp; decisions</h2><ul class="timeline">
+{% for v in versions %}<li><strong>Version {{ v.version_number }}</strong> · {{ v.created_at|dt }}{% if v.fid %} · <a href="{{ url_for('public.file_download', fid=v.fid) }}">{{ v.original_name }}</a>{% else %} · no file{% endif %}{% if v.author_note %}<br><span class="hint">Note: {{ v.author_note }}</span>{% endif %}</li>
+ {% for d in decisions if d.version_number == v.version_number %}<li><strong>Decision: {{ d.decision|replace('_',' ') }}</strong> · {{ d.created_at|dt }}<br>{{ d.reason }}</li>{% endfor %}{% endfor %}</ul></section>
+
+<section class="card" style="margin-top:20px"><h2>Reviewer feedback</h2><p class="hint">Reviewers are anonymous. Confidential notes to the editor are never shown here.</p>
+{% for r in reviews %}<article><h3>Reviewer {{ loop.index }} · version {{ r.version_number }}</h3><p>Rating {{ r.rating }}/5 · recommends {{ r.recommendation }}</p><p>{{ r.author_feedback }}</p></article>{% else %}<p class="empty">No feedback available yet.</p>{% endfor %}</section>
+</div><aside><section class="card"><h2>Status</h2><ol class="stepper">{% for st in ['draft','submitted','under_review','revision_requested','revised','accepted','published'] %}<li class="{{ 'on' if st == s.state }}">{{ st|replace('_',' ') }}</li>{% endfor %}</ol>
+ {% if s.state == 'rejected' %}<p class="err">Rejected (final).</p>{% endif %}</section></aside></div>
+{% endblock %}

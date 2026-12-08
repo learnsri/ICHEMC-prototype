@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf %}
+{% set title = "Two-step verification" %}
+{% block content %}
+<form class="card stack login-card" method="post" novalidate>{{ csrf() }}
+ {% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+ <label for="code" class="req">6-digit code from your authenticator app</label>
+ <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required type="text">
+ <div class="actions"><button class="btn" type="submit">Verify</button></div></form>
+{% endblock %}

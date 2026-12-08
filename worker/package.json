@@ -1,0 +1,19 @@
+{
+  "name": "ichemc-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "npm run build && wrangler dev --local --port 8787",
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:pages": "rm -rf pages/.bundle && wrangler deploy --dry-run --outdir pages/.bundle && node tools/pages.mjs && cd pages && wrangler pages deploy --no-bundle --branch main"
+  },
+  "dependencies": {
+    "nunjucks": "3.2.4",
+    "pdf-lib": "1.17.1",
+    "qrcode-generator": "1.4.4"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.1"
+  }
+}

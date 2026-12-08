@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf, errsummary %}
+{% set title = (("Edit " if rid else "New ") ~ res.label) %}{% set crumbs = [("Administration", url_for('admin.index')), (res.label, url_for('admin.res_list', name=name))] %}
+{% block content %}
+<form class="card stack" method="post" enctype="multipart/form-data" novalidate>{{ csrf() }}{{ errsummary(errors) }}
+{% for f in res.fields %}
+ {% set n = f.name %}
+ {% if f.t == 'bool' %}<p><label><input type="checkbox" name="{{ n }}" {{ 'checked' if vals.get(n) == 'on' }}> {{ f.label }}</label></p>
+ {% else %}<label for="{{ n }}" class="{{ 'req' if f.req }}">{{ f.label }}{% if f.t == 'datetime' %} (Sri Lanka time){% elif f.t == 'money' %} (e.g. 5000.00){% endif %}</label>
+  {% if f.t == 'textarea' %}<textarea id="{{ n }}" name="{{ n }}" maxlength="{{ f.mx }}">{{ vals.get(n, '') or '' }}</textarea>
+  {% elif f.t in ('select', 'fk') %}<select id="{{ n }}" name="{{ n }}" {{ 'required' if f.req }}>{% if not f.req or f.t == 'fk' %}<option value="">{{ '— none —' if not f.req else 'Choose…' }}</option>{% endif %}{% for v, l in opts[n] %}<option value="{{ v }}" {{ 'selected' if (vals.get(n, '') or '')|string == v }}>{{ l }}</option>{% endfor %}</select>
+  {% elif f.t == 'file' %}<input id="{{ n }}" type="file" name="{{ n }}" accept="application/pdf,.pdf">{% if rid and vals.get(n) %}<p class="hint">A file is attached; upload a new PDF to replace it.</p>{% endif %}
+  {% else %}<input id="{{ n }}" type="{{ {'datetime':'datetime-local','date':'date','email':'email','url':'url'}.get(f.t, 'text') }}" name="{{ n }}" value="{{ vals.get(n, '') or '' }}" maxlength="{{ f.mx }}" {{ 'required' if f.req }}>{% endif %}
+  {% if errors.get(n) %}<p class="err">Error: {{ errors[n] }}</p>{% endif %}{% endif %}
+{% endfor %}
+ <div class="actions"><button class="btn" type="submit">Save</button><a href="{{ url_for('admin.res_list', name=name) }}">Cancel</a></div></form>
+{% endblock %}

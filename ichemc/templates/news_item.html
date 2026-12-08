@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% set title = n.title %}{% set crumbs = [("News", url_for('public.news'))] %}
+{% block content %}<article class="card prose"><img class="thumb" src="{{ asset_url(n.image_asset_id) }}" alt=""><p class="hint">{{ n.published_at|dt }}</p>{{ n.plain_body|paragraphs }}</article>{% endblock %}

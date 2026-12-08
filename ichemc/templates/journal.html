@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_m.html" import mock %}
+{% set title = j.title %}{% set crumbs = [("Journals", url_for('public.journals'))] %}
+{% block content %}
+<div class="two-col"><div><div class="card"><p>{{ j.description }}</p><h2>Policies</h2>
+<h3>Editorial</h3>{{ j.editorial_policy|paragraphs }}<h3>Ethics</h3>{{ j.ethics_policy|paragraphs }}<h3>Peer review</h3>{{ j.review_policy|paragraphs }}<h3>Licensing</h3>{{ j.licensing_policy|paragraphs }}<p><strong>Fees:</strong> {{ j.publication_fee_text }}</p></div>
+<h2>Issues</h2>{% for i in issues %}<div class="card" style="margin-bottom:10px"><a href="{{ url_for('public.issue', iid=i.id) }}">Volume {{ i.volume }}, Issue {{ i.number }} ({{ i.publication_year }})</a> {{ i.title }}</div>{% else %}<p class="empty">No issues are published yet.</p>{% endfor %}
+{% if gl %}<h2>Author instructions</h2>{% for x in gl %}<div class="card">{{ x.plain_body|paragraphs }}{% if x.file_id %}<a class="btn small" href="{{ url_for('public.file_download', fid=x.file_id) }}">PDF template</a>{% endif %}</div>{% endfor %}{% endif %}
+</div><aside><div class="card"><img class="cover" src="{{ asset_url(j.cover_asset_id) }}" alt="Cover reference image"><h2>Editorial board</h2><p class="hint">Fictional people.</p><ul>{% for b in board %}<li><strong>{{ b.name }}</strong><br><span class="hint">{{ b.position }}, {{ b.affiliation }}</span></li>{% else %}<li>To be announced.</li>{% endfor %}</ul>
+<a class="btn" href="{{ url_for('publishing.submission_new', journal=j.id) }}">Submit a manuscript</a></div>
+<div class="card" style="margin-top:20px"><h2>Official links</h2><ul>{% for s in services %}{% if s.mode == 'link' %}<li><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.label }}</a></li>{% endif %}{% endfor %}</ul><p class="hint">External links leave this demo. Simulated services: <a href="{{ url_for('public.connections') }}">see status</a> {{ mock() }}</p></div></aside></div>
+{% endblock %}

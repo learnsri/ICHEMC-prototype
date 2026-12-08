@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_m.html" import badge, empty, mock %}
+{% set title = "My dashboard" %}
+{% block content %}
+<p>Signed in as <strong>{{ user.display_name }}</strong> ({{ roles|sort|join(', ') }}).</p>
+{% if staff %}<div class="grid" style="margin-bottom:20px">
+ <a class="card stat" href="{{ url_for('publishing.editor_queue') }}"><b>{{ staff.queue }}</b>submissions in editorial workflow</a>
+ {% if staff.refunds is not none %}<a class="card stat" href="{{ url_for('events.refunds') }}"><b>{{ staff.refunds }}</b>refund requests</a><a class="card stat" href="{{ url_for('admin.enquiries') }}"><b>{{ staff.enquiries }}</b>new enquiries</a>{% endif %}</div>{% endif %}
+<div class="grid two">
+<section class="card"><h2>My registrations</h2>
+{% for r in regs %}<p><a href="{{ url_for('events.registration', rid=r.id) }}"><strong>{{ r.etitle }}</strong></a> {{ badge(r.state) }}<br><span class="hint">{{ r.fee_label }} · {{ r.amount_minor_snapshot|money(r.currency) }}{% if r.attended %} · attended{% endif %}</span></p>
+{% else %}{{ empty('No registrations yet.') }}<a class="btn small" href="{{ url_for('public.conferences') }}">Find a conference</a>{% endfor %}</section>
+<section class="card"><h2>Payments {{ mock() }}</h2>
+{% for p in pays %}<p>{{ p.amount_minor|money(p.currency) }} {{ badge(p.state) }} <span class="hint">{{ p.receipt_number or '' }}</span>{% if p.state == 'succeeded' %} <a href="{{ url_for('events.receipt', pid=p.id) }}">Receipt PDF</a>{% endif %}</p>{% else %}{{ empty('No payments.') }}{% endfor %}</section>
+{% if 'author' in roles %}<section class="card"><h2>My submissions</h2>
+{% for s in subs %}<p><a href="{{ url_for('publishing.submission', sid=s.id) }}">{{ s.title }}</a> {{ badge(s.state) }}</p>{% else %}{{ empty('No submissions yet.') }}{% endfor %}<a class="btn small" href="{{ url_for('publishing.submission_new') }}">New submission</a></section>{% endif %}
+{% if 'reviewer' in roles %}<section class="card"><h2>Reviews assigned to me</h2>
+{% for r in reviews %}<p><a href="{{ url_for('publishing.review', aid=r.id) }}">{{ r.title }}</a> {{ badge(r.state) }}<br><span class="hint">due {{ r.due_at|dt }}</span></p>{% else %}{{ empty('No open review assignments.') }}{% endfor %}</section>{% endif %}
+<section class="card"><h2>Certificates</h2>
+{% for c in certs %}<p>{{ c.etitle }} — <a href="{{ url_for('events.certificate', rid=c.registration_id) }}">PDF</a> · <a href="{{ url_for('public.verify_certificate', code=c.verification_code) }}">verify {{ c.verification_code }}</a></p>{% else %}{{ empty('Certificates appear after you are checked in at an event.') }}{% endfor %}</section>
+<section class="card"><h2>Notices {% if unread %}<span class="badge warn">{{ unread }} unread</span>{% endif %}</h2>
+{% for n in notes %}<p class="{{ 'unread' if not n.read_at }}"><a href="{{ url_for('auth.inbox_item', nid=n.id) }}">{{ n.subject }}</a><br><span class="hint">{{ n.created_at|dt }}</span></p>{% else %}{{ empty('Inbox is empty.') }}{% endfor %}<a href="{{ url_for('auth.inbox') }}">Open inbox</a></section>
+</div>
+{% endblock %}

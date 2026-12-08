@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% set title = "Journals" %}
+{% block content %}<div class="grid">{% for j in items %}<article class="card"><h2><a href="{{ url_for('public.journal', slug=j.slug) }}">{{ j.title }}</a></h2><p>{{ j.description }}</p><p class="hint">{{ j.n_issues }} published issue{{ 's' if j.n_issues != 1 }}</p></article>{% else %}<p class="empty">No journals published.</p>{% endfor %}</div>{% endblock %}

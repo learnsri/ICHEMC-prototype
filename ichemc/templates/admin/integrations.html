@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf, mock, badge %}
+{% set title = "Integrations" %}{% set crumbs = [("Administration", url_for('admin.index'))] %}
+{% block content %}
+<p class="notice">Simulated services only. Running one records a local outcome; no credentials exist and no external system is contacted. External links are plain links.</p>
+<div class="tablewrap"><table class="data"><caption class="sr">Services</caption><thead><tr><th scope="col">Service</th><th scope="col">Mode</th><th scope="col">Action</th></tr></thead><tbody>
+{% for s in services %}<tr><th scope="row">{{ s.label }}</th><td>{{ mock('MOCK') if s.mode == 'mock' else 'Link' }}</td><td>
+{% if s.mode == 'mock' and s.enabled %}<form class="inline" method="post" action="{{ url_for('admin.integration_simulate', sid=s.id) }}">{{ csrf() }}<button class="btn small" name="outcome" value="ok" type="submit">Simulate success</button> <button class="btn small alt" name="outcome" value="fail" type="submit">Simulate failure</button></form>
+{% elif s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">Open (external)</a>{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<h2>Run history</h2>{% for r in runs %}<p>{{ mock() }} {{ badge(r.state) }} <strong>{{ r.label }}</strong> — {{ r.summary }} <span class="hint">{{ r.created_at|dt }}</span></p>{% else %}<p class="empty">No runs yet.</p>{% endfor %}
+{% endblock %}

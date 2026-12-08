@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "_m.html" import badge, empty, csrf %}
+{% set title = "Refund requests" %}{% set crumbs = [("Administration", url_for('admin.index'))] %}
+{% block content %}
+{% if rows %}<div class="tablewrap"><table class="data"><caption class="sr">Refunds</caption><thead><tr><th scope="col">#</th><th scope="col">Requested by</th><th scope="col">Event</th><th scope="col">Amount</th><th scope="col">Reason</th><th scope="col">State</th><th scope="col">Decision</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.id }}</td><td>{{ r.display_name }}</td><td>{{ r.etitle }}</td><td>{{ r.amount_minor|money(r.currency) }}</td><td>{{ r.reason }}</td><td>{{ badge(r.state) }}</td>
+<td>{% if r.state == 'requested' %}<form class="inline" method="post" action="{{ url_for('events.refund_decide', rfid=r.id) }}" data-confirm="Record this decision? It cannot be changed.">{{ csrf() }}<button class="btn small" name="decision" value="approve" type="submit">Approve</button> <button class="btn small alt" name="decision" value="reject" type="submit">Reject</button></form>{% else %}{{ r.decided_at|dt }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}{{ empty('No refund requests.') }}{% endif %}
+{% endblock %}

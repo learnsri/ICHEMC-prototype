@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% set title = title or "Error" %}
+{% block content %}
+<div class="card" role="alert">
+  <h2>{{ code }} — {{ title }}</h2>
+  <p>{{ msg }}</p>
+  <p class="actions"><a class="btn" href="{{ url_for('public.home') }}">Go to the home page</a>
+  {% if code in (403, 404) and not user %}<a class="btn alt" href="{{ url_for('auth.login') }}">Sign in</a>{% endif %}</p>
+</div>
+{% endblock %}

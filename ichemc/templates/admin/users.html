@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_m.html" import badge %}
+{% set title = "Users &amp; roles"|safe %}{% set crumbs = [("Administration", url_for('admin.index'))] %}
+{% block content %}
+<p class="actions"><a class="btn" href="{{ url_for('admin.user_form') }}">New user</a></p>
+<div class="tablewrap"><table class="data"><caption class="sr">Users</caption><thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Roles</th><th scope="col">Status</th><th scope="col">MFA</th><th scope="col">Actions</th></tr></thead><tbody>
+{% for u in rows %}<tr><td>{{ u.id }}</td><td>{{ u.display_name }}</td><td>{{ u.email }}</td><td>{{ u.roles }}</td><td>{{ badge('active' if u.active else 'inactive') }}</td><td>{{ 'on' if u.mfa_enabled else 'off' }}</td><td><a href="{{ url_for('admin.user_form', uid=u.id) }}">Edit</a></td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

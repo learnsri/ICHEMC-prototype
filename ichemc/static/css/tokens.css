@@ -1,0 +1,37 @@
+/* Design tokens from the extracted IChemC design.md (verified values). "proposed" = extension derived for new screens. */
+:root {
+  --maroon-dark: #3d0000;      /* top bar, header, title band, footer bottom */
+  --maroon-footer: #190000;    /* footer widgets */
+  --btn: #4a0306;              /* elementor button */
+  --btn-alt: #510000;
+  --btn-read: #5d0000;
+  --heading: #410000;
+  --news-title: #720101;
+  --maroon-text: #800000;
+  --floor: #f1f1f1;            /* page floor */
+  --surface: #ffffff;
+  --text: #333333;             /* about-text */
+  --muted: #666666;
+  --border: #ead6d6;           /* about-border */
+  --tint: #f8eeee;             /* about-maroon-light */
+  --tint-soft: #fcf5f5;
+  --on-dark: #ffffff;
+  --topbar-text: #f9f9f9;
+  --crumb: #eeee22;            /* breadcrumb yellow */
+  --shadow: 0 12px 35px rgba(75, 0, 0, .10);
+  --shadow-main: 0 0 40px rgba(0, 0, 0, .10);
+  --radius: 5px;               /* button radius */
+  --radius-card: 12px;
+  /* proposed accessible status extensions */
+  --ok: #1e6b3a; --ok-bg: #eaf8ef;
+  --bad: #8a1c1c; --bad-bg: #fdecec;
+  --warn-bg: #fff8df; --warn: #6b4e00;
+  --info: #0b4f8a; --info-bg: #eaf4ff;
+  --demo-bg: #eeee22; --demo-text: #3d0000;
+  --focus: 0 0 0 3px #1598c1;
+  --font-nav: Vollkorn, Georgia, "Times New Roman", serif;
+  --font-dropdown: Sanchez, Georgia, serif;
+  --font-body: "Open Sans", Roboto, "Segoe UI", Arial, sans-serif;
+  --font-head: Roboto, "Segoe UI", Arial, sans-serif;
+  --container: min(1180px, 92%);
+}

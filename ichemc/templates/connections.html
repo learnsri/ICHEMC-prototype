@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_m.html" import mock %}
+{% set title = "External connections" %}
+{% block content %}
+<p class="notice">Links go to the official public website. Everything marked MOCK is simulated locally: no external system is contacted and no data leaves this computer.</p>
+<div class="tablewrap"><table class="data"><caption class="sr">Connections</caption><thead><tr><th scope="col">Service</th><th scope="col">Type</th><th scope="col">Action / status</th></tr></thead><tbody>
+{% for s in services %}<tr><th scope="row">{{ s.label }}</th><td>{{ 'External link' if s.mode == 'link' else 'Simulated' }}</td>
+<td>{% if s.mode == 'link' %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">Open official site (external)</a>{% else %}{{ mock('SIMULATED') }} runs recorded below{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<h2>Recent simulated runs</h2>
+{% for r in runs %}<p>{{ mock() }} <strong>{{ r.label }}</strong> — {{ r.summary }} <span class="hint">{{ r.created_at|dt }}</span></p>{% else %}<p class="empty">No simulated runs yet.</p>{% endfor %}
+{% endblock %}

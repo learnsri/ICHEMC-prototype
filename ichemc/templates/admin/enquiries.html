@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_m.html" import badge, empty %}
+{% set title = "Enquiries" %}{% set crumbs = [("Administration", url_for('admin.index'))] %}
+{% block content %}
+<nav class="actions" aria-label="Filter">{% for s, l in [('', 'All'), ('new', 'New'), ('replied', 'Replied'), ('closed', 'Closed')] %}<a class="btn small {{ '' if st == s else 'alt' }}" href="{{ url_for('admin.enquiries', state=s) }}">{{ l }}</a>{% endfor %}</nav>
+{% if rows %}<div class="tablewrap"><table class="data"><caption class="sr">Enquiries</caption><thead><tr><th scope="col">From</th><th scope="col">Subject</th><th scope="col">State</th><th scope="col">Received</th></tr></thead><tbody>
+{% for e in rows %}<tr><td>{{ e.name }} &lt;{{ e.email }}&gt;</td><td><a href="{{ url_for('admin.enquiry', eid=e.id) }}">{{ e.subject }}</a></td><td>{{ badge(e.state) }}</td><td>{{ e.created_at|dt }}</td></tr>{% endfor %}</tbody></table></div>{% else %}{{ empty('No enquiries.') }}{% endif %}
+{% endblock %}

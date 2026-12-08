@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% set title = "Proceedings" %}{% set crumbs = [("Conferences", url_for('public.conference_archive')), (e.title, url_for('public.conference', slug=e.slug))] %}
+{% block content %}
+<p class="actions"><a class="btn" href="{{ url_for('public.proceedings_pdf', eid=e.id) }}">Download combined proceedings (PDF)</a></p>
+{% for a in rows %}<article class="card" style="margin-bottom:12px"><h2><a href="{{ url_for('public.article', slug=a.slug) }}">{{ a.title }}</a></h2><p>{{ authors(a.submission_id) }}</p></article>{% else %}<div class="empty">No papers or abstracts have been published for this event yet.</div>{% endfor %}
+{% endblock %}

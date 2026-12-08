@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf %}
+{% set title = "Choose a new password" %}
+{% block content %}
+<div class="card login-card">
+{% if not valid %}<div class="flash error" role="alert">This reset link is invalid, expired or already used.</div><a class="btn" href="{{ url_for('auth.forgot') }}">Request a new link</a>
+{% else %}<form class="stack" method="post">{{ csrf() }}{% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+ <label for="password" class="req">New password</label><input id="password" type="password" name="password" required autocomplete="new-password">
+ <label for="password2" class="req">Repeat password</label><input id="password2" type="password" name="password2" required autocomplete="new-password">
+ <div class="actions"><button class="btn" type="submit">Change password</button></div></form>{% endif %}</div>
+{% endblock %}

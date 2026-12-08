@@ -1,0 +1,812 @@
+[
+ {
+  "endpoint": "public.home",
+  "rule": "/",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.about",
+  "rule": "/about",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.security",
+  "rule": "/account/security",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.mfa_qr",
+  "rule": "/account/security/mfa-qr.png",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.index",
+  "rule": "/admin",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.res_list",
+  "rule": "/admin/<name>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.res_archive",
+  "rule": "/admin/<name>/<int:rid>/archive",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.res_form",
+  "rule": "/admin/<name>/<int:rid>/edit",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.res_form",
+  "rule": "/admin/<name>/new",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.attendance",
+  "rule": "/admin/attendance",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.audit_log",
+  "rule": "/admin/audit",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.backups",
+  "rule": "/admin/backups",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.backup_download",
+  "rule": "/admin/backups/<name>/download",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.backup_create",
+  "rule": "/admin/backups/create",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.backup_restore",
+  "rule": "/admin/backups/restore",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.checkin_page",
+  "rule": "/admin/check-in",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.checkin_validate",
+  "rule": "/admin/check-in/validate",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.demo_reset",
+  "rule": "/admin/demo/reset",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.enquiries",
+  "rule": "/admin/enquiries",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.enquiry",
+  "rule": "/admin/enquiries/<int:eid>",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.integrations",
+  "rule": "/admin/integrations",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.integration_simulate",
+  "rule": "/admin/integrations/<int:sid>/simulate",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.operations",
+  "rule": "/admin/operations",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.maintenance_record",
+  "rule": "/admin/operations/record",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.payments_ledger",
+  "rule": "/admin/payments",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.refunds",
+  "rule": "/admin/refunds",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.refund_decide",
+  "rule": "/admin/refunds/<int:rfid>/decide",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.reminders_run",
+  "rule": "/admin/reminders/run",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.reports",
+  "rule": "/admin/reports",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.report_csv",
+  "rule": "/admin/reports/<kind>.csv",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.users",
+  "rule": "/admin/users",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.user_form",
+  "rule": "/admin/users/<int:uid>/edit",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "admin.user_form",
+  "rule": "/admin/users/new",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.article",
+  "rule": "/articles/<slug>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.article_pdf",
+  "rule": "/articles/<slug>/pdf",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.forgot",
+  "rule": "/auth/forgot",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.login",
+  "rule": "/auth/login",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.logout",
+  "rule": "/auth/logout",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.mfa",
+  "rule": "/auth/mfa",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.reset",
+  "rule": "/auth/reset/<token>",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.signup",
+  "rule": "/auth/signup",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.conferences",
+  "rule": "/conferences",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.register",
+  "rule": "/conferences/<int:eid>/register",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.conference",
+  "rule": "/conferences/<slug>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.guidelines",
+  "rule": "/conferences/<slug>/guidelines",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.people",
+  "rule": "/conferences/<slug>/people",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.programme",
+  "rule": "/conferences/<slug>/programme",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.programme_pdf",
+  "rule": "/conferences/<slug>/programme.pdf",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.conference_archive",
+  "rule": "/conferences/archive",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.connections",
+  "rule": "/connections",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.contact",
+  "rule": "/contact",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.dashboard",
+  "rule": "/dashboard",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.demo_switch",
+  "rule": "/demo/switch",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.editor_issues",
+  "rule": "/editor/issues",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.issue_publish",
+  "rule": "/editor/issues/<int:iid>/publish",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.editor_queue",
+  "rule": "/editor/submissions",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.editor_submission",
+  "rule": "/editor/submissions/<int:sid>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.editor_assign",
+  "rule": "/editor/submissions/<int:sid>/assign",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.editor_decision",
+  "rule": "/editor/submissions/<int:sid>/decision",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.editor_doi",
+  "rule": "/editor/submissions/<int:sid>/doi",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.editor_extend",
+  "rule": "/editor/submissions/<int:sid>/extend",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.editor_publish",
+  "rule": "/editor/submissions/<int:sid>/publish",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.file_download",
+  "rule": "/files/<int:fid>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.healthz",
+  "rule": "/healthz",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.help_page",
+  "rule": "/help",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.help_page",
+  "rule": "/help/<role>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.inbox",
+  "rule": "/inbox",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.inbox_item",
+  "rule": "/inbox/<int:nid>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.issue",
+  "rule": "/issues/<int:iid>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.journals",
+  "rule": "/journals",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.journal",
+  "rule": "/journals/<slug>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.media",
+  "rule": "/media/<path:rel>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.news",
+  "rule": "/news",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.news_item",
+  "rule": "/news/<int:nid>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.mark_read",
+  "rule": "/notifications/<int:nid>/read",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.page",
+  "rule": "/pages/<slug>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.receipt",
+  "rule": "/payments/<int:pid>/receipt",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.refund",
+  "rule": "/payments/<int:pid>/refund",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.resolve",
+  "rule": "/payments/<int:pid>/resolve",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.proceedings",
+  "rule": "/proceedings/<int:eid>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.proceedings_pdf",
+  "rule": "/proceedings/<int:eid>.pdf",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "auth.profile",
+  "rule": "/profile",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.search",
+  "rule": "/publications/search",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.registration",
+  "rule": "/registrations/<int:rid>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.cancel",
+  "rule": "/registrations/<int:rid>/cancel",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.certificate",
+  "rule": "/registrations/<int:rid>/certificate",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.checkout",
+  "rule": "/registrations/<int:rid>/checkout",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.qr",
+  "rule": "/registrations/<int:rid>/qr",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "events.ticket",
+  "rule": "/registrations/<int:rid>/ticket",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.reviews",
+  "rule": "/reviews",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.review",
+  "rule": "/reviews/<int:aid>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.review_action",
+  "rule": "/reviews/<int:aid>/<action>",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.submissions",
+  "rule": "/submissions",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.submission",
+  "rule": "/submissions/<int:sid>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.submission_edit",
+  "rule": "/submissions/<int:sid>/edit",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.submission_revise",
+  "rule": "/submissions/<int:sid>/revise",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.submission_submit",
+  "rule": "/submissions/<int:sid>/submit",
+  "methods": [
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "publishing.submission_new",
+  "rule": "/submissions/new",
+  "methods": [
+   "GET",
+   "POST"
+  ],
+  "defaults": {}
+ },
+ {
+  "endpoint": "public.verify_certificate",
+  "rule": "/verify/certificate/<code>",
+  "methods": [
+   "GET"
+  ],
+  "defaults": {}
+ }
+]

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% set title = "News" %}
+{% block content %}
+<div class="grid">{% for n in items %}<article class="card"><img class="thumb" src="{{ asset_url(n.image_asset_id) }}" alt="" loading="lazy"><p class="news-title"><a href="{{ url_for('public.news_item', nid=n.id) }}" style="text-decoration:none;color:inherit">{{ n.title }}</a></p><p class="hint">{{ n.published_at|date }}</p></article>
+{% else %}<p class="empty">No news yet.</p>{% endfor %}</div>
+{% endblock %}

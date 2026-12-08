@@ -1,0 +1,17 @@
+// IChemC prototype on Cloudflare Workers. Secrets via `wrangler secret put`, never here. Set database_id and ALLOWED_HOSTS for your account (README).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ichemc-prototype",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "ichemc-prototype", "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID", "migrations_dir": "migrations" }],
+  "durable_objects": { "bindings": [{ "name": "SANDBOX", "class_name": "DemoSandbox" }] },
+  "migrations": [{ "tag": "v1-demo-sandbox", "new_sqlite_classes": ["DemoSandbox"] }],
+  "rules": [{ "type": "Text", "globs": ["**/*.sql"], "fallthrough": true }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "ichemc-demo-files" }],
+  "vars": { "ALLOWED_HOSTS": "ichemc-prototype.YOUR-SUBDOMAIN.workers.dev" },
+  "observability": { "enabled": true }
+}

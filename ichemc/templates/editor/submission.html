@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_m.html" import badge, csrf, mock %}
+{% set title = "Submission #" ~ s.id %}{% set crumbs = [("Editor queue", url_for('publishing.editor_queue'))] %}
+{% block content %}
+<div class="two-col"><div>
+<section class="card"><h2>{{ s.title }}</h2><p>{{ badge(s.state) }} · {{ s.kind|replace('_',' ') }} · {{ t.title }} · submitted by {{ s.owner_name }}</p><p>{{ s.abstract }}</p><p><strong>Keywords:</strong> {{ s.keywords }}</p>
+<h3>Authors (visible to editors only)</h3><ol>{% for a in authors %}<li>{{ a.name }} &lt;{{ a.email }}&gt; — {{ a.affiliation }}</li>{% endfor %}</ol></section>
+
+<section class="card" style="margin-top:20px"><h2>Versions &amp; decisions</h2><ul class="timeline">
+{% for v in versions %}<li><strong>Version {{ v.version_number }}</strong>{% if v.id == cur %} (current){% endif %} · {{ v.created_at|dt }}{% if v.fid %} · <a href="{{ url_for('public.file_download', fid=v.fid) }}">{{ v.original_name }}</a>{% endif %}{% if v.author_note %}<br><span class="hint">Author note: {{ v.author_note }}</span>{% endif %}</li>{% endfor %}
+{% for d in decisions %}<li><strong>Decision: {{ d.decision|replace('_',' ') }}</strong> by {{ d.editor }} · {{ d.created_at|dt }}<br>{{ d.reason }}</li>{% endfor %}</ul></section>
+
+<section class="card" style="margin-top:20px"><h2>Reviews</h2>
+{% for r in assigns %}<article style="border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:10px"><p><strong>{{ r.reviewer_name }}</strong> · version {{ r.version_number }} {{ badge(r.state) }} · due {{ r.due_at|dt }}</p>
+{% if r.rating %}<p>Rating {{ r.rating }}/5 · {{ r.recommendation }}</p><p>Author-facing: {{ r.author_feedback }}</p><p class="notice"><strong>Confidential editor note:</strong> {{ r.editor_note or '—' }}</p>{% endif %}
+{% if r.state in ('invited','accepted') %}<form class="inline" method="post" action="{{ url_for('publishing.editor_extend', sid=s.id) }}">{{ csrf() }}<input type="hidden" name="assignment_id" value="{{ r.id }}"><label class="sr" for="ext{{ r.id }}">New deadline</label><input id="ext{{ r.id }}" type="datetime-local" name="due_at" required style="width:auto"> <button class="btn small alt" type="submit">Extend deadline</button></form>{% endif %}</article>{% else %}<p class="empty">No reviewers assigned.</p>{% endfor %}</section>
+</div><aside>
+{% if s.state in ('submitted','revised','under_review') %}
+<section class="card"><h2>Assign reviewer</h2><form class="stack" method="post" action="{{ url_for('publishing.editor_assign', sid=s.id) }}">{{ csrf() }}
+ <label for="reviewer_id" class="req">Reviewer (conflicts excluded)</label><select id="reviewer_id" name="reviewer_id" required><option value="">Choose…</option>{% for c in cand %}<option value="{{ c.id }}">{{ c.display_name }}</option>{% endfor %}</select>
+ <label for="due_at" class="req">Review due</label><input id="due_at" type="datetime-local" name="due_at" required>
+ <div class="actions"><button class="btn" type="submit">Assign &amp; notify</button></div></form></section>
+<section class="card" style="margin-top:20px"><h2>Decision</h2><form class="stack" method="post" action="{{ url_for('publishing.editor_decision', sid=s.id) }}" data-confirm="Record this decision and notify the author?">{{ csrf() }}
+ <label for="decision" class="req">Decision on the current version</label><select id="decision" name="decision" required><option value="">Choose…</option><option value="revision_requested">Request revisions</option><option value="accepted">Accept</option><option value="rejected">Reject</option></select>
+ <label for="reason" class="req">Reason (sent to the author)</label><textarea id="reason" name="reason" required minlength="10"></textarea>
+ {% if s.state != 'under_review' %}<p class="notice"><label><input type="checkbox" name="bypass"> No review has taken place; decide without review (explain in the reason).</label></p>{% endif %}
+ <div class="actions"><button class="btn" type="submit">Record decision</button></div></form></section>
+{% endif %}
+{% if s.state == 'accepted' %}<section class="card" style="margin-top:20px"><h2>Prepare publication</h2><form class="stack" method="post" action="{{ url_for('publishing.editor_publish', sid=s.id) }}" data-confirm="Publish this article?">{{ csrf() }}
+ {% if s.journal_id %}<label for="issue_id" class="req">Journal issue</label><select id="issue_id" name="issue_id" required><option value="">Choose…</option>{% for i in issues %}<option value="{{ i.id }}">Vol {{ i.volume }} No {{ i.number }} ({{ i.publication_year }}) — {{ i.state }}</option>{% endfor %}</select><p class="hint">Articles in a draft issue stay hidden until the issue is published.</p>
+ {% else %}<p>Destination: proceedings of <strong>{{ t.title }}</strong>.</p>{% endif %}
+ <div class="actions"><button class="btn" type="submit">Validate &amp; publish</button></div></form></section>{% endif %}
+{% if art %}<section class="card" style="margin-top:20px"><h2>Published article</h2><p>{% if art.public %}<a href="{{ url_for('public.article', slug=art.slug) }}">{{ art.title }}</a><br><span class="hint">Public.</span>{% else %}{{ art.title }}<br><span class="hint">Not public: its issue is still a draft.</span>{% endif %}</p>
+ <h3>Identifier {{ mock('MOCK DOI') }}</h3><p><code>{{ doi.local_identifier }}</code> — {{ badge(doi.state) }}{% if doi.error_text %}<br><span class="err">{{ doi.error_text }}</span>{% endif %}</p>
+ <p class="hint">Local simulation only. Nothing is deposited with any registry.</p>
+ <div class="actions">{% for act, label, ok in [('queue','Queue',doi.state in ('not_requested','failed')),('register','Complete: registered',doi.state == 'queued'),('fail','Complete: fail',doi.state == 'queued')] if ok %}
+ <form method="post" action="{{ url_for('publishing.editor_doi', sid=s.id) }}">{{ csrf() }}<input type="hidden" name="action" value="{{ act }}"><button class="btn small alt" type="submit">{{ label }}</button></form>{% endfor %}</div></section>{% endif %}
+</aside></div>
+{% endblock %}

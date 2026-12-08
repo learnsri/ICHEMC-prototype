@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_m.html" import badge, csrf %}
+{% set title = "Review: " ~ a.title %}{% set crumbs = [("My reviews", url_for('publishing.reviews'))] %}
+{% block content %}
+<section class="card"><p>{{ badge(a.state) }} · version {{ a.version_number }} · due {{ a.due_at|dt }}{% if a.due_at < now and a.state in ('invited','accepted') %} <span class="badge bad">overdue</span>{% endif %}</p>
+<p class="notice info">Author identities are hidden from reviewers. Uploaded PDFs may still reveal identity; report this to the editor.</p>
+<h2>{{ a.title }}</h2><p>{{ a.abstract }}</p><p><strong>Keywords:</strong> {{ a.keywords }}</p>
+{% if a.state == 'invited' %}<div class="actions">
+ <form method="post" action="{{ url_for('publishing.review_action', aid=a.id, action='accept') }}">{{ csrf() }}<button class="btn" type="submit">Accept invitation</button></form>
+ <form method="post" action="{{ url_for('publishing.review_action', aid=a.id, action='decline') }}" data-confirm="Decline this invitation?">{{ csrf() }}<button class="btn alt" type="submit">Decline</button></form></div>
+{% elif a.state == 'accepted' %}
+ <h3>Files</h3><ul>{% if a.file_id %}<li><a href="{{ url_for('public.file_download', fid=a.file_id) }}">Manuscript PDF</a></li>{% else %}<li>Abstract-only submission (no manuscript file).</li>{% endif %}{% for f in support %}<li><a href="{{ url_for('public.file_download', fid=f.id) }}">Supporting: {{ f.original_name }}</a></li>{% endfor %}</ul>
+{% endif %}</section>
+{% if a.state == 'accepted' %}
+<form class="card stack" style="margin-top:20px" method="post" action="{{ url_for('publishing.review_action', aid=a.id, action='submit') }}" data-confirm="Submit the review? It cannot be edited afterwards.">{{ csrf() }}
+ <h2>Your review</h2>
+ <label for="rating" class="req">Rating (1 = poor, 5 = excellent)</label><select id="rating" name="rating" required><option value="">Choose…</option>{% for i in range(1,6) %}<option value="{{ i }}">{{ i }}</option>{% endfor %}</select>
+ <label for="recommendation" class="req">Recommendation</label><select id="recommendation" name="recommendation" required><option value="">Choose…</option><option value="accept">Accept</option><option value="revise">Revise</option><option value="reject">Reject</option></select>
+ <label for="author_feedback" class="req">Feedback for the author (visible to the author)</label><textarea id="author_feedback" name="author_feedback" required minlength="10" maxlength="4000"></textarea>
+ <label for="editor_note">Confidential note to the editor (never shown to the author)</label><textarea id="editor_note" name="editor_note" maxlength="2000"></textarea>
+ <div class="actions"><button class="btn" type="submit">Submit review</button></div></form>
+{% elif done %}<section class="card" style="margin-top:20px"><h2>Your submitted review</h2><p>Rating {{ done.rating }}/5 · {{ done.recommendation }}</p><p>{{ done.author_feedback }}</p><p class="hint">Submitted {{ done.submitted_at|dt }}; final.</p></section>{% endif %}
+{% endblock %}

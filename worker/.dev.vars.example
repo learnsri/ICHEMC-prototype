@@ -1,0 +1,4 @@
+# Copy to worker/.dev.vars for `npm run dev` (gitignored). Never commit .dev.vars.
+# Must equal the ICHEMC_SECRET_KEY used by tools/seed_export.py, or seeded QR tickets will not verify.
+# Generate: python -c "import secrets;print(secrets.token_hex(32))"
+SECRET_KEY=replace-with-64-hex-chars

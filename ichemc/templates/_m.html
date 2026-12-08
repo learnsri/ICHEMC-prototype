@@ -1,0 +1,19 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro field(name, label, f, errors, type='text', req=false, hint='', rows=0, options=none, autocomplete='') %}
+<label for="{{ name }}" class="{{ 'req' if req }}">{{ label }}</label>
+{% if type == 'textarea' %}<textarea id="{{ name }}" name="{{ name }}" {{ 'required' if req }} aria-describedby="{{ name }}-m" {{ 'aria-invalid=true' if errors.get(name) }}>{{ f.get(name, '') or '' }}</textarea>
+{% elif type == 'select' %}<select id="{{ name }}" name="{{ name }}" {{ 'required' if req }}>{% for v, l in options %}<option value="{{ v }}" {{ 'selected' if (f.get(name, '') or '')|string == v|string }}>{{ l }}</option>{% endfor %}</select>
+{% else %}<input id="{{ name }}" type="{{ type }}" name="{{ name }}" value="{{ '' if type == 'password' else (f.get(name, '') or '') }}" {{ 'required' if req }} {{ ('autocomplete=' ~ autocomplete) if autocomplete }} aria-describedby="{{ name }}-m" {{ 'aria-invalid=true' if errors.get(name) }}>{% endif %}
+<div id="{{ name }}-m">{% if hint %}<p class="hint">{{ hint }}</p>{% endif %}{% if errors.get(name) %}<p class="err">Error: {{ errors[name] }}</p>{% endif %}</div>
+{% endmacro %}
+
+{% macro badge(state) %}{% set cls = {'confirmed':'ok','succeeded':'ok','published':'ok','accepted':'ok','completed':'ok','approved':'ok','replied':'ok','registered':'ok','active':'ok',
+ 'failed':'bad','rejected':'bad','refunded':'bad','cancelled':'bad','declined':'bad','revoked':'bad','inactive':'bad',
+ 'pending':'warn','pending_payment':'warn','requested':'warn','invited':'warn','submitted':'warn','under_review':'warn','revision_requested':'warn','revised':'warn','queued':'warn','new':'warn','draft':''}.get(state, '') %}<span class="badge {{ cls }}">{{ state|replace('_', ' ') }}</span>{% endmacro %}
+
+{% macro mock(text='MOCK') %}<span class="badge mock" title="Simulated; no real external system is used">{{ text }}</span>{% endmacro %}
+
+{% macro empty(text) %}<div class="empty" role="status">{{ text }}</div>{% endmacro %}
+
+{% macro errsummary(errors) %}{% if errors %}<div class="flash error" role="alert">Please fix the highlighted fields.{% if errors.get('_form') %} {{ errors['_form'] }}{% endif %}</div>{% endif %}{% endmacro %}

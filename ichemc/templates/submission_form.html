@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_m.html" import field, csrf, errsummary %}
+{% set title = ("Edit draft" if edit else "New submission") %}{% set crumbs = [("My submissions", url_for('publishing.submissions'))] %}
+{% block content %}
+<p><strong>Target:</strong> {{ event.title if event else journal.title }}{% if event %} · abstracts by {{ event.abstract_deadline|dt }}, full papers by {{ event.paper_deadline|dt }}{% endif %}</p>
+{% for x in gl %}<details class="card" style="margin-bottom:10px"><summary><strong>{{ x.title }} (v{{ x.version }})</strong></summary>{{ x.plain_body|paragraphs }}</details>{% endfor %}
+<form class="card stack" method="post" enctype="multipart/form-data" novalidate>{{ csrf() }}{{ errsummary(errors) }}
+ {% if event %}<input type="hidden" name="event" value="{{ event.id }}">{% else %}<input type="hidden" name="journal" value="{{ journal.id }}">{% endif %}
+ {% if event and not edit %}
+ <label for="kind" class="req">Submission type</label><select id="kind" name="kind"><option value="abstract" {{ 'selected' if f.get('kind') == 'abstract' }}>Abstract only</option><option value="full_paper" {{ 'selected' if f.get('kind','full_paper') == 'full_paper' }}>Full paper (PDF required to submit)</option></select>
+ {% if tracks %}<label for="track_id" class="req">Track</label><select id="track_id" name="track_id" required><option value="">Choose…</option>{% for t in tracks %}<option value="{{ t.id }}" {{ 'selected' if f.get('track_id') == t.id|string }}>{{ t.name }}</option>{% endfor %}</select>{% if errors.get('track_id') %}<p class="err">Error: {{ errors['track_id'] }}</p>{% endif %}{% endif %}{% endif %}
+ {{ field('title','Title',f,errors,req=true) }}
+ {{ field('abstract','Abstract',f,errors,'textarea',true,'30 to 3000 characters. Use fictional content only in this demo.') }}
+ {{ field('keywords','Keywords',f,errors,req=true,hint='Comma separated, e.g. adsorption, green chemistry') }}
+ <fieldset><legend><strong>Authors in order</strong> (up to 5; mark the corresponding author)</legend>
+ {% if errors.get('authors') %}<p class="err">Error: {{ errors['authors'] }}</p>{% endif %}
+ {% for i in range(5) %}<div class="grid"><div><label for="author_name_{{ i }}">Author {{ i + 1 }} name</label><input id="author_name_{{ i }}" type="text" name="author_name_{{ i }}" value="{{ f.get('author_name_' ~ i, me.display_name if i == 0 and not edit and f.get('author_name_0') is none else '') }}"></div>
+  <div><label for="author_email_{{ i }}">Email</label><input id="author_email_{{ i }}" type="email" name="author_email_{{ i }}" value="{{ f.get('author_email_' ~ i, me.email if i == 0 and not edit and f.get('author_email_0') is none else '') }}"></div>
+  <div><label for="author_aff_{{ i }}">Affiliation</label><input id="author_aff_{{ i }}" type="text" name="author_aff_{{ i }}" value="{{ f.get('author_aff_' ~ i, me.affiliation if i == 0 and not edit and f.get('author_aff_0') is none else '') }}"></div>
+  <div><label><input type="radio" name="corresponding" value="{{ i }}" {{ 'checked' if f.get('corresponding', '0') == i|string }}> Corresponding</label></div></div>{% endfor %}</fieldset>
+ <label for="manuscript">Manuscript PDF {{ '(required to submit a full paper)' if not edit or edit.kind == 'full_paper' }}</label><input id="manuscript" type="file" name="manuscript" accept="application/pdf,.pdf">
+ {% if errors.get('manuscript') %}<p class="err">Error: {{ errors['manuscript'] }}</p>{% endif %}
+ <p class="hint">PDF only, up to 10 MiB, no scripts. Files stay private. You are responsible for removing author names from the PDF: the system hides authors from reviewers but cannot scrub the document itself.</p>
+ <label for="supporting">Supporting files (up to 3: PDF, PNG or JPEG)</label><input id="supporting" type="file" name="supporting" multiple accept=".pdf,.png,.jpg,.jpeg">
+ {% if not edit %}{{ field('author_note','Note to the editor (optional)',f,errors,'textarea') }}{% endif %}
+ <div class="actions"><button class="btn" type="submit">Save draft</button><a href="{{ url_for('publishing.submissions') }}">Cancel</a></div></form>
+{% endblock %}

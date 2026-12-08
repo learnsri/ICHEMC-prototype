@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_m.html" import field, csrf %}
+{% set title = "Sign in" %}
+{% block content %}
+<form class="card stack login-card" method="post" novalidate>{{ csrf() }}
+ {% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+ <input type="hidden" name="next" value="{{ next }}">
+ {{ field('email','Email',f,{},'email',true,autocomplete='username') }}
+ {{ field('password','Password',f,{},'password',true,autocomplete='current-password') }}
+ <div class="actions"><button class="btn" type="submit">Sign in</button><a href="{{ url_for('auth.forgot') }}">Forgot password?</a><a href="{{ url_for('auth.signup') }}">Create account</a></div>
+ <p class="notice info">Local demo accounts use <code>@ichemc.example</code> emails (see README). Real single sign-on is not connected; the login here is this application's own Flask session.</p></form>
+{% endblock %}

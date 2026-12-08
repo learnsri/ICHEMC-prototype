@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf, badge, mock %}
+{% set title = "Operations" %}{% set crumbs = [("Administration", url_for('admin.index'))] %}
+{% block content %}
+<section class="card"><h2>Measured local health</h2>
+<dl class="kv"><dt>App version</dt><dd>{{ h.version }}</dd><dt>Schema version</dt><dd>{{ h.schema }}</dd><dt>Database size</dt><dd>{{ '%.1f'|format(h.db_bytes / 1024) }} KiB</dd><dt>Integrity check</dt><dd>{{ h.integrity }} {{ badge('completed' if h.integrity == 'ok' else 'failed') }}</dd>
+<dt>Foreign-key violations</dt><dd>{{ h.fk_violations }}</dd><dt>Private upload files</dt><dd>{{ h.upload_files }} ({{ '%.1f'|format(h.upload_bytes / 1048576) }} MiB)</dd><dt>DB rows pointing to missing files</dt><dd>{{ h.missing_files }}</dd>
+{% for k, v in h.counts.items() %}<dt>{{ k|replace('_',' ')|capitalize }}</dt><dd>{{ v }}</dd>{% endfor %}</dl></section>
+<section class="card" style="margin-top:20px"><h2>External service indicators {{ mock('ILLUSTRATIVE') }}</h2>
+<p class="notice">These values are illustrative only: there is no external hosting, uptime monitor or update service in this local demo.</p>
+<dl class="kv"><dt>Hosting uptime (30 days)</dt><dd>99.9% (illustrative)</dd><dt>Update channel</dt><dd>No updates checked (illustrative)</dd><dt>Payment gateway</dt><dd>Simulated</dd></dl></section>
+<section class="card" style="margin-top:20px"><h2>Reminders</h2><p>Create scheduled-reminder candidates now (events within 30 days, reviews due within 3 days). Duplicates are skipped.</p>
+<form method="post" action="{{ url_for('admin.reminders_run') }}">{{ csrf() }}<button class="btn" type="submit">Run reminders</button></form></section>
+<section class="card" style="margin-top:20px"><h2>Maintenance records</h2>
+<form class="stack" method="post" action="{{ url_for('admin.maintenance_record') }}">{{ csrf() }}<label for="title" class="req">Title</label><input id="title" type="text" name="title" required maxlength="120"><label for="description">Description</label><textarea id="description" name="description" maxlength="1000"></textarea><div class="actions"><button class="btn small" type="submit">Record maintenance</button></div></form>
+<ul>{% for m in records %}<li><strong>{{ m.title }}</strong>{% if m.is_illustrative %} {{ mock('ILLUSTRATIVE') }}{% endif %} — {{ m.performed_at|dt }} {{ ('by ' ~ m.display_name) if m.display_name }}<br><span class="hint">{{ m.description }}</span></li>{% endfor %}</ul></section>
+{% endblock %}

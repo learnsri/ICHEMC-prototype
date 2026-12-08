@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set title = "Programme" %}{% set crumbs = [("Conferences", url_for('public.conferences')), (e.title, url_for('public.conference', slug=e.slug))] %}
+{% block content %}
+<p class="actions"><a class="btn" href="{{ url_for('public.programme_pdf', slug=e.slug) }}">Download programme (PDF)</a></p>
+{% for s in sessions %}<section class="card" style="margin-bottom:16px"><h2>{{ s.title }}</h2><p>{{ s.start_at|dt }} – {{ s.end_at|dt(false) }} · {{ s.location }}</p>
+<div class="tablewrap"><table class="data"><caption class="sr">{{ s.title }} slots</caption><thead><tr><th scope="col">Time</th><th scope="col">Presentation</th><th scope="col">Speaker</th></tr></thead><tbody>
+{% for x in slots.get(s.id, []) %}<tr><td>{{ x.start_at|dt(false) }}</td><td>{{ x.title }}</td><td>{{ x.person_name or '—' }}</td></tr>{% else %}<tr><td colspan="3">Slots to be announced.</td></tr>{% endfor %}</tbody></table></div></section>
+{% else %}<p class="empty">The programme has not been published yet.</p>{% endfor %}
+{% endblock %}

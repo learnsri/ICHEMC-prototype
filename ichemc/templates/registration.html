@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf, badge, mock %}
+{% set title = "Registration #" ~ r.id %}{% set crumbs = [("Dashboard", url_for('auth.dashboard'))] %}
+{% block content %}
+<div class="two-col"><div>
+<section class="card"><h2>{{ r.etitle }} {{ badge(r.state) }}</h2>
+ <dl class="kv"><dt>Fee category</dt><dd>{{ r.fee_label }}</dd><dt>Amount (fixed at registration)</dt><dd>{{ r.amount_minor_snapshot|money(r.currency) }}</dd><dt>Event</dt><dd>{{ r.start_at|dt }}, {{ r.venue }}</dd></dl></section>
+
+{% if r.state == 'pending_payment' and owner %}
+<section class="card" style="margin-top:20px"><h2>Mock checkout {{ mock('MOCK PAYMENT') }}</h2>
+ <p class="notice">No real payment is taken and no card details are collected. Choose the outcome to simulate.</p>
+ {% if pays and pays[0].state == 'pending' %}
+  <p><strong>A pending mock payment ({{ pays[0].amount_minor|money(pays[0].currency) }}) is waiting.</strong> It can be resolved exactly once.</p>
+  <div class="actions">{% for o, label in [('success','Resolve as success'),('failure','Resolve as failure'),('cancel','Resolve as cancelled')] %}
+   <form method="post" action="{{ url_for('events.resolve', pid=pays[0].id) }}">{{ csrf() }}<input type="hidden" name="outcome" value="{{ o }}"><button class="btn small {{ '' if o == 'success' else 'alt' }}" type="submit">{{ label }}</button></form>{% endfor %}</div>
+ {% else %}
+  <form method="post" action="{{ url_for('events.checkout', rid=r.id) }}" class="stack">{{ csrf() }}<input type="hidden" name="attempt_key" value="{{ attempt_key }}">
+   <fieldset><legend>Simulated outcome for {{ r.amount_minor_snapshot|money(r.currency) }}</legend>
+   {% for v, l in [('success','Payment succeeds'),('failure','Payment fails'),('cancel','Customer cancels'),('pending','Payment stays pending')] %}<p><label><input type="radio" name="scenario" value="{{ v }}" {{ 'checked' if v == 'success' }}> {{ l }}</label></p>{% endfor %}</fieldset>
+   <div class="actions"><button class="btn" type="submit">Pay (mock)</button></div></form>
+ {% endif %}
+ <form method="post" action="{{ url_for('events.cancel', rid=r.id) }}" data-confirm="Cancel this registration?">{{ csrf() }}<button class="linkbtn" type="submit">Cancel registration</button></form>
+</section>{% endif %}
+
+{% if paid %}
+<section class="card" style="margin-top:20px"><h2>Receipt {{ mock() }}</h2><p>{{ paid.receipt_number }} — {{ paid.amount_minor|money(paid.currency) }} on {{ paid.completed_at|dt }}</p>
+ <a class="btn small" href="{{ url_for('events.receipt', pid=paid.id) }}">Download receipt (PDF)</a>
+ {% if owner and r.state == 'confirmed' and not refund %}
+ <form method="post" action="{{ url_for('events.refund', pid=paid.id) }}" class="stack" style="margin-top:14px" data-confirm="Request a full refund?">{{ csrf() }}<label for="reason" class="req">Refund request reason</label><input id="reason" type="text" name="reason" maxlength="500" required>
+  <div class="actions"><button class="btn small alt" type="submit">Request full refund</button></div></form>{% endif %}
+ {% if refund %}<p>Refund {{ badge(refund.state) }} of {{ refund.amount_minor|money(paid.currency) }}. Reason: {{ refund.reason }}</p>{% endif %}</section>{% endif %}
+
+{% if pays %}<section class="card" style="margin-top:20px"><h2>Payment attempts</h2><div class="tablewrap"><table class="data"><caption class="sr">Payment attempts</caption><thead><tr><th scope="col">#</th><th scope="col">Amount</th><th scope="col">State</th><th scope="col">When</th></tr></thead><tbody>
+{% for p in pays %}<tr><td>{{ p.id }}</td><td>{{ p.amount_minor|money(p.currency) }}</td><td>{{ badge(p.state) }}</td><td>{{ p.created_at|dt }}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+</div>
+<aside>
+{% if token and r.state == 'confirmed' %}<section class="card"><h2>Ticket</h2><img class="qr" src="{{ url_for('events.qr', rid=r.id) }}" alt="Ticket QR code for registration {{ r.id }}">
+ <p class="hint">Opaque code, verified on the server at check-in.</p><p><a class="btn small" href="{{ url_for('events.ticket', rid=r.id) }}">Download ticket (PDF)</a></p></section>{% elif r.state == 'refunded' %}<section class="card"><h2>Ticket</h2><p class="err">Refunded — the ticket and any certificate are no longer valid.</p></section>{% endif %}
+<section class="card" style="margin-top:20px"><h2>Attendance &amp; certificate</h2>
+ {% if att %}<p>Checked in {{ att.checked_in_at|dt }}.</p>{% else %}<p>Not checked in yet.</p>{% endif %}
+ {% if owner and can_cert %}<a class="btn small" href="{{ url_for('events.certificate', rid=r.id) }}">Download certificate (PDF)</a>{% if cert %}<p class="hint">Verify: <a href="{{ url_for('public.verify_certificate', code=cert.verification_code) }}">{{ cert.verification_code }}</a></p>{% endif %}
+ {% else %}<p class="hint">A certificate is available only after check-in on a confirmed registration.</p>{% endif %}</section>
+</aside></div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_m.html" import badge, csrf, empty %}
+{% set title = "Issues" %}{% set crumbs = [("Editor queue", url_for('publishing.editor_queue'))] %}
+{% block content %}
+{% if rows %}<div class="tablewrap"><table class="data"><caption class="sr">Issues</caption><thead><tr><th scope="col">Journal</th><th scope="col">Issue</th><th scope="col">Articles</th><th scope="col">State</th><th scope="col">Action</th></tr></thead><tbody>
+{% for i in rows %}<tr><td>{{ i.jtitle }}</td><td>Vol {{ i.volume }} No {{ i.number }} ({{ i.publication_year }})</td><td>{{ i.n }}</td><td>{{ badge(i.state) }}</td>
+<td>{% if i.state == 'draft' %}<form class="inline" method="post" action="{{ url_for('publishing.issue_publish', iid=i.id) }}" data-confirm="Publish this issue? Its articles become public.">{{ csrf() }}<button class="btn small" type="submit">Publish issue</button></form>{% else %}<a href="{{ url_for('public.issue', iid=i.id) }}">View</a>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}{{ empty('No issues.') }}{% endif %}
+<p><a href="{{ url_for('admin.res_list', name='issues') }}">Edit issue records</a></p>
+{% endblock %}

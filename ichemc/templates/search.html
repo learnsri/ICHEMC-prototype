@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% set title = "Search publications" %}
+{% block content %}
+<form class="card stack" method="get" role="search"><div class="grid">
+ <div><label for="title">Title</label><input id="title" type="search" name="title" value="{{ f.get('title','') }}"></div>
+ <div><label for="author">Author</label><input id="author" type="search" name="author" value="{{ f.get('author','') }}"></div>
+ <div><label for="keyword">Keyword / topic</label><input id="keyword" type="search" name="keyword" value="{{ f.get('keyword','') }}"></div>
+ <div><label for="year">Year</label><input id="year" type="text" inputmode="numeric" name="year" value="{{ f.get('year','') }}"></div></div>
+ <div class="actions"><button class="btn" type="submit">Search</button>{% if filtered %}<a class="btn alt" href="{{ url_for('public.search') }}">Clear filters</a>{% endif %}</div></form>
+{% if bad_year %}<p class="err">Year must be a number; it was ignored.</p>{% endif %}
+<p role="status"><strong>{{ rows|length }}</strong> result{{ 's' if rows|length != 1 }}</p>
+{% for a in rows %}<article class="card" style="margin-bottom:12px"><h2><a href="{{ url_for('public.article', slug=a.slug) }}">{{ a.title }}</a></h2><p>{{ a.authors }} · {{ a.yr }}</p><p>{{ a.abstract[:180] }}…</p></article>
+{% else %}<div class="empty">No published articles match. Try fewer filters.</div>{% endfor %}
+{% endblock %}

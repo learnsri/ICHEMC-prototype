@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% set title = "Conference archive" %}{% set crumbs = [("Conferences", url_for('public.conferences'))] %}
+{% block content %}
+<div class="grid">{% for e in events %}<article class="card"><img class="thumb" src="{{ asset_url(e.banner_asset_id) }}" alt="" loading="lazy"><h2><a href="{{ url_for('public.conference', slug=e.slug) }}">{{ e.title }}</a></h2>
+<p>{{ e.start_at|date }} · {{ e.venue }}</p>
+<div class="actions"><a class="btn small alt" href="{{ url_for('public.programme', slug=e.slug) }}">Programme</a><a class="btn small alt" href="{{ url_for('public.proceedings', eid=e.id) }}">Proceedings ({{ e.n_articles }})</a></div></article>
+{% else %}<p class="empty">No past editions yet.</p>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_m.html" import csrf, badge, mock %}
+{% set title = e.subject %}{% set crumbs = [("Administration", url_for('admin.index')), ("Enquiries", url_for('admin.enquiries'))] %}
+{% block content %}
+<article class="card"><p>{{ badge(e.state) }} from <strong>{{ e.name }}</strong> &lt;{{ e.email }}&gt; · {{ e.created_at|dt }}</p>{{ e.message|paragraphs }}</article>
+{% for n in sent %}<article class="card" style="margin-top:14px"><p>{{ mock('SIMULATED EMAIL') }} <span class="hint">{{ n.created_at|dt }}</span></p>{{ n.body|paragraphs }}</article>{% endfor %}
+{% if e.state != 'closed' %}<form class="card stack" style="margin-top:20px" method="post">{{ csrf() }}{% if error %}<div class="flash error" role="alert">{{ error }}</div>{% endif %}
+ <label for="reply_text" class="req">Reply (stored in the demo outbox; not emailed)</label><textarea id="reply_text" name="reply_text" required minlength="5" maxlength="2000"></textarea>
+ <div class="actions"><button class="btn" type="submit">Send reply</button><button class="btn alt" type="submit" name="action" value="close" formnovalidate>Close without reply</button></div></form>{% endif %}
+{% endblock %}

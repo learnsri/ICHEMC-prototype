@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set title = e.title %}{% set crumbs = [("Conferences", url_for('public.conferences'))] %}
+{% block content %}
+<div class="two-col"><div>
+ <div class="card"><img class="thumb" src="{{ asset_url(e.banner_asset_id) }}" alt="{{ e.title }} banner"><h2>{{ e.theme or 'Overview' }}</h2><p>{{ e.summary }}</p>
+  <dl class="kv"><dt>Dates</dt><dd>{{ e.start_at|dt }} – {{ e.end_at|dt }}</dd><dt>Venue</dt><dd>{{ e.venue }}, {{ e.address }}</dd><dt>Contact</dt><dd><a href="mailto:{{ e.contact_email }}">{{ e.contact_email }}</a></dd>
+   <dt>Registration</dt><dd>{{ e.registration_open_at|dt }} to {{ e.registration_close_at|dt }}</dd><dt>Abstract deadline</dt><dd>{{ e.abstract_deadline|dt }}</dd><dt>Full-paper deadline</dt><dd>{{ e.paper_deadline|dt }}</dd></dl>
+  <div class="actions">
+   {% if my_reg %}<a class="btn" href="{{ url_for('events.registration', rid=my_reg.id) }}">My registration</a>
+   {% elif e.registration_open_at <= now <= e.registration_close_at %}<a class="btn" href="{{ url_for('events.register', eid=e.id) }}">Register</a>
+   {% else %}<span class="badge warn">Registration closed</span>{% endif %}
+   <a class="btn alt" href="{{ url_for('public.programme', slug=e.slug) }}">Programme</a><a class="btn alt" href="{{ url_for('public.people', slug=e.slug) }}">People</a><a class="btn alt" href="{{ url_for('public.guidelines', slug=e.slug) }}">Author guidelines</a>
+   {% if n_articles %}<a class="btn alt" href="{{ url_for('public.proceedings', eid=e.id) }}">Proceedings</a>{% endif %}</div></div>
+ <h2>Fees</h2><div class="tablewrap"><table class="data"><caption class="sr">Registration fees</caption><thead><tr><th scope="col">Category</th><th scope="col">Fee</th><th scope="col">Condition</th></tr></thead><tbody>
+ {% for f in fees %}<tr><th scope="row">{{ f.label }}</th><td>{{ f.amount_minor|money(f.currency) }}</td><td>{% if f.requires_membership %}Valid IChemC membership{% elif f.requires_student_confirmation %}Student declaration{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+ <h2>Tracks</h2><ul>{% for t in tracks %}<li>{{ t.name }}</li>{% else %}<li>Tracks to be announced.</li>{% endfor %}</ul>
+</div><aside>
+ <div class="card"><h2>Speakers</h2>{% for p in speakers %}<div class="person"><img src="{{ asset_url(p.image_asset_id) }}" alt=""><div><strong>{{ p.name }}</strong><br><span class="hint">{{ p.affiliation }}</span></div></div><br>{% else %}<p>To be announced.</p>{% endfor %}</div>
+ <div class="card" style="margin-top:20px"><h2>Sponsors (fictional)</h2><div class="sponsor-row">{% for s in sponsors %}<a href="{{ s.url }}" rel="noopener noreferrer" target="_blank" title="{{ s.name }} — {{ s.tier }} (external link)"><img src="{{ asset_url(s.logo_asset_id) }}" alt="{{ s.name }}"></a>{% else %}<p>None listed.</p>{% endfor %}</div>
+ <p class="hint">Sponsor links open external example sites.</p></div>
+</aside></div>
+{% endblock %}

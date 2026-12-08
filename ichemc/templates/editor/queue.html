@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_m.html" import badge, empty %}
+{% set title = "Editor queue" %}
+{% block content %}
+<form class="card stack" method="get"><div class="grid"><div><label for="state">State</label><select id="state" name="state"><option value="">All</option>{% for s in ['submitted','under_review','revision_requested','revised','accepted','rejected','published'] %}<option value="{{ s }}" {{ 'selected' if st == s }}>{{ s|replace('_',' ') }}</option>{% endfor %}</select></div>
+<div><label for="target">Target</label><select id="target" name="target"><option value="">All</option>{% for e in events %}<option value="e:{{ e.id }}" {{ 'selected' if tgt == 'e:' ~ e.id }}>{{ e.title }}</option>{% endfor %}{% for j in journals %}<option value="j:{{ j.id }}" {{ 'selected' if tgt == 'j:' ~ j.id }}>{{ j.title }}</option>{% endfor %}</select></div></div>
+<div class="actions"><button class="btn small" type="submit">Filter</button><a href="{{ url_for('publishing.editor_queue') }}">Clear</a><a href="{{ url_for('publishing.editor_issues') }}">Manage issues</a></div></form>
+<p role="status"><strong>{{ rows|length }}</strong> submission{{ 's' if rows|length != 1 }}</p>
+{% if rows %}<div class="tablewrap"><table class="data"><caption class="sr">Submissions</caption><thead><tr><th scope="col">#</th><th scope="col">Title</th><th scope="col">Target</th><th scope="col">Type</th><th scope="col">State</th></tr></thead><tbody>
+{% for s in rows %}<tr><td>{{ s.id }}</td><td><a href="{{ url_for('publishing.editor_submission', sid=s.id) }}">{{ s.title }}</a></td><td>{{ s.etitle or s.jtitle }}</td><td>{{ s.kind|replace('_',' ') }}</td><td>{{ badge(s.state) }}</td></tr>{% endfor %}</tbody></table></div>{% else %}{{ empty('No submissions match.') }}{% endif %}
+{% endblock %}

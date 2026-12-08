@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% set title = "Certificate verification" %}
+{% block content %}
+<div class="card" role="status">
+{% if c %}<h2>{{ 'Valid certificate' if not c.revoked_at else 'Certificate revoked' }}</h2>
+<dl class="kv"><dt>Certificate ID</dt><dd>{{ c.verification_code }}</dd><dt>Name (fictional)</dt><dd>{{ c.display_name }}</dd><dt>Event</dt><dd>{{ c.etitle }}</dd><dt>Issued</dt><dd>{{ c.issued_at|date }}</dd><dt>Status</dt><dd>{{ 'Revoked ' ~ (c.revoked_at|date) if c.revoked_at else 'Valid' }}</dd></dl>
+{% else %}<h2>Not found</h2><p>No certificate with ID “{{ code }}” exists in this demo.</p>{% endif %}</div>
+{% endblock %}

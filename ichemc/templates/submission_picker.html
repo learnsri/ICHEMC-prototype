@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% set title = "Choose a submission target" %}{% set crumbs = [("My submissions", url_for('publishing.submissions'))] %}
+{% block content %}
+<h2>Conferences with open paper deadlines</h2>
+<div class="grid">{% for e in events %}<div class="card"><h3>{{ e.title }}</h3><p class="hint">Abstracts by {{ e.abstract_deadline|dt }}<br>Full papers by {{ e.paper_deadline|dt }}</p><a class="btn small" href="{{ url_for('publishing.submission_new', event=e.id) }}">Submit here</a></div>{% else %}<p class="empty">No conference is accepting submissions.</p>{% endfor %}</div>
+<h2>Journals</h2>
+<div class="grid">{% for j in journals %}<div class="card"><h3>{{ j.title }}</h3><a class="btn small" href="{{ url_for('publishing.submission_new', journal=j.id) }}">Submit here</a></div>{% endfor %}</div>
+{% endblock %}

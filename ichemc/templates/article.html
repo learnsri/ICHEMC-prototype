@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_m.html" import mock %}
+{% set title = a.title %}
+{% set crumbs = ([("Journals", url_for('public.journals')), (a.jtitle, url_for('public.journal', slug=a.jslug)), ("Issue", url_for('public.issue', iid=a.iid))] if a.iid else [("Conferences", url_for('public.conference_archive')), (a.etitle, url_for('public.proceedings', eid=a.eid))]) %}
+{% block content %}
+<article class="card"><p class="notice info">Fictional demonstration research. Not a real publication.</p>
+<h2>Authors</h2><ul>{% for x in authors %}<li>{{ x.name }} — {{ x.affiliation }}</li>{% endfor %}</ul>
+<h2>Abstract</h2><p>{{ a.abstract }}</p><p><strong>Keywords:</strong> {{ a.keywords }}</p>
+<dl class="kv"><dt>Published</dt><dd>{{ a.publication_date }}</dd>{% if a.iid %}<dt>Issue</dt><dd>Volume {{ a.volume }}, Issue {{ a.number }} ({{ a.publication_year }})</dd>{% else %}<dt>Proceedings</dt><dd>{{ a.etitle }}</dd>{% endif %}
+<dt>Identifier</dt><dd>{% if doi %}<code>{{ doi.local_identifier }}</code> {{ mock('MOCK — not a real DOI') }} status: {{ doi.state|replace('_',' ') }}{% else %}—{% endif %}</dd></dl>
+<p class="actions"><a class="btn" href="{{ url_for('public.article_pdf', slug=a.slug) }}">Download PDF</a></p></article>
+{% endblock %}

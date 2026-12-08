@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "_m.html" import badge, empty %}
+{% set title = "My review assignments" %}
+{% block content %}
+{% if rows %}<div class="tablewrap"><table class="data"><caption class="sr">Assignments</caption><thead><tr><th scope="col">Manuscript</th><th scope="col">State</th><th scope="col">Due</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{{ url_for('publishing.review', aid=r.id) }}">{{ r.title }}</a></td><td>{{ badge(r.state) }}</td><td>{{ r.due_at|dt }}{% if r.state in ('invited','accepted') and r.due_at < now %} <span class="badge bad">overdue</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}{{ empty('No review assignments.') }}{% endif %}
+{% endblock %}

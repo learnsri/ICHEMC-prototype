@@ -1,0 +1,23 @@
+.hero { background: linear-gradient(rgba(61, 0, 0, .72), rgba(61, 0, 0, .72)), var(--hero, none) center/cover; color: #fff; border-radius: var(--radius-card); padding: 56px 32px; margin-bottom: 28px; }
+.hero h2 { color: #fff; font-size: 34px; margin: 0 0 10px; }
+.hero p { max-width: 720px; font-size: 16px; }
+.hero .btn { margin-right: 8px; }
+.hero .btn.alt { background: transparent; color: #fff; border-color: #fff; }
+.icon-boxes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 24px; }
+.icon-box h3 { margin: 0 0 6px; } .icon-box h3 a { color: var(--btn); text-decoration: none; }
+.news-title { color: var(--news-title); font: 600 20px/1.2 var(--font-head); }
+.section-label { font: 400 15px/1 "Roboto Slab", Georgia, serif; color: #54595f; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--border); padding-bottom: 8px; margin: 32px 0 16px; }
+.event-card { display: flex; flex-direction: column; gap: 8px; }
+.sponsor-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.sponsor-row img { height: 56px; width: auto; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+.person { display: flex; gap: 14px; }
+.person img { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; flex: none; }
+.two-col { display: grid; gap: 24px; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); }
+.cover { max-width: 160px; border-radius: 6px; border: 1px solid var(--border); }
+.login-card { max-width: 480px; margin: 0 auto; }
+.stepper { display: flex; gap: 6px; flex-wrap: wrap; list-style: none; padding: 0; }
+.stepper li { padding: 4px 12px; border-radius: 99px; background: #fff; border: 1px solid var(--border); font-size: 12px; }
+.stepper li.on { background: var(--btn); color: #fff; border-color: var(--btn); }
+.prose p { max-width: 75ch; }
+@media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } .hero { padding: 32px 18px; } .hero h2 { font-size: 26px; } }
+@media print { .demo-banner, .topbar, .site-header, .footer-widgets, .actions { display: none; } }

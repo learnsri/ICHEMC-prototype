@@ -1,0 +1,17 @@
+# Origin has no published port; only cloudflared reaches it on the private compose network.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ichemc-data:/data
+  tunnel:
+    image: cloudflare/cloudflared:2025.11.1
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    depends_on: [app]
+volumes:
+  ichemc-data:

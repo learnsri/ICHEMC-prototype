@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% set title = "Author guidelines" %}{% set crumbs = [("Conferences", url_for('public.conferences')), (e.title, url_for('public.conference', slug=e.slug))] %}
+{% block content %}
+<p><strong>Deadlines:</strong> abstracts {{ e.abstract_deadline|dt }}; full papers {{ e.paper_deadline|dt }}.</p>
+{% for x in gl %}<article class="card" style="margin-bottom:16px"><h2>{{ x.title }} <span class="badge">v{{ x.version }}</span></h2>{{ x.plain_body|paragraphs }}{% if x.file_id %}<p><a class="btn small" href="{{ url_for('public.file_download', fid=x.file_id) }}">Download PDF template</a></p>{% endif %}</article>
+{% else %}<p class="empty">No guidelines are published for this event.</p>{% endfor %}
+<p class="actions"><a class="btn" href="{{ url_for('publishing.submission_new', event=e.id) }}">Start a submission</a></p>
+{% endblock %}

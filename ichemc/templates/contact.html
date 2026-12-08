@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_m.html" import field, csrf, errsummary %}
+{% set title = "Contact" %}
+{% block content %}
+{% if done %}<div class="card" role="status"><h2>Thank you</h2><p>Your enquiry was saved for the administrator. In this demo, replies appear in a local outbox; no email is sent.</p><a class="btn" href="{{ url_for('public.home') }}">Back to home</a></div>
+{% else %}
+<div class="two-col"><form class="card stack" method="post" novalidate>{{ csrf() }}{{ errsummary(errors) }}
+  {{ field('name','Your name',f,errors,req=true) }}{{ field('email','Email',f,errors,'email',true) }}{{ field('subject','Subject',f,errors,req=true) }}{{ field('message','Message',f,errors,'textarea',true,'At least 10 characters.') }}
+  <div class="actions"><button class="btn" type="submit">Send enquiry</button></div></form>
+  <aside class="card"><h2>Institute contacts (fictional)</h2><p>{{ site('address') }}<br>{{ site('phone') }}<br>{{ site('email') }}</p></aside></div>
+{% endif %}
+{% endblock %}
